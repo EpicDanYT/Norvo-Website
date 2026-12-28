@@ -17,46 +17,51 @@ export const site = {
 
   url: "https://www.voltion.com.au",
 
-  headline: "Get found. Get chosen.",
-  subhead: "Voltion builds professional websites for local businesses, so you can focus on running yours.",
+  headline: "Websites for local businesses in Sydney",
+  subhead: "I design and build websites that show customers what you offer and how to reach you. You can get on with running your business.",
 } as const;
 
 export const promises = [
   {
     title: "User-friendly and interactive",
-    body: "Voltion designs clean, simple layouts that customers can navigate without effort. Google's own research shows people consistently prefer visually simple sites, so every build stays professional, easy to manage, and free of unnecessary complexity.",
+    body: "I design clear layouts so your customers can find what they need. I keep each page simple and leave out features your business has no use for.",
   },
   {
     title: "Google-ready from day one",
-    body: "Every page gets proper titles, fast load times and clean structure Google can actually read, plus help setting up the business's Google Business Profile.",
+    body: "I give each page a clear title, a tidy structure and fast loading times. I also help you set up your Google Business Profile.",
   },
   {
     title: "Enquiries land in your inbox",
-    body: "Every enquiry form sends straight to the business's email through Web3Forms, so nothing gets missed in a placeholder form. Voltion sets this up and walks through how it works.",
+    body: "Your enquiry form sends each message to your business email through Web3Forms. I set it up and show you how it works.",
   },
 ];
 
 export const steps = [
   {
     title: "Send an enquiry",
-    body: "Share details about the business, its operations and its branding, and what the site needs to do. Include any logos, photos or brand files to embed into the site.",
+    body: "Tell me about your business and what you need the website to do. Send any logos, photos or brand files you want me to use.",
   },
   {
     title: "A free 15 minute call",
-    body: "Voltion walks through the goals, the pages needed and the design. The call is free, and the quote gets provided on the same call.",
+    body: "We talk through your goals, pages and design. I give you a quote on the same call, at no charge.",
   },
   {
     title: "Voltion builds the website",
-    body: "Most first versions are ready within two to three weeks, built to a high standard and genuinely easy for customers to use. Bigger sites with more pages or features can take a little longer.",
+    body: "I usually finish a first version within two to three weeks. Larger sites with more pages or features can take longer.",
   },
   {
     title: "A second call to review it",
-    body: "Voltion presents the finished website and asks for feedback directly. Changes get listed on the spot and made straight after the call.",
+    body: "I show you the finished website and ask what you think. We list any changes on the call, and I make them straight afterwards.",
   },
   {
     title: "Launch and handover",
-    body: "Voltion helps set up the domain, puts the site live and hands it over. The business owns the website and its accounts.",
+    body: "I help you set up your domain, publish the site and hand it over. You own the website and its accounts.",
   },
+];
+
+export const packages = [
+  { name: "One page", price: "From A$500", body: "This suits a business that needs customers to find and contact it. One page holds your key details and ways to get in touch." },
+  { name: "Up to five pages", price: "From A$900", body: "This gives you room for services, photos and a price list or menu. You can also include an enquiry form." },
 ];
 
 export const nav = [
@@ -68,29 +73,29 @@ export const nav = [
 ] as const;
 
 export const about = {
-  heading: "A straightforward way to get a website built",
-  intro: "Voltion builds websites for local businesses that want to look professional online.",
+  heading: "Websites for local businesses",
+  intro: "I build websites for local businesses that want to look professional online. You deal with me from the first call through to handover.",
   story: {
-    body: "44% of Australian small businesses still don't have a website, even though the people running them do genuinely good work every day. A missing website shouldn't be the reason a great local business stays invisible — Voltion exists to close that gap, one business at a time.",
+    body: "Research from auDA shows that 44% of Australian small businesses do not have a website. I started Voltion to help local businesses give customers an easy way to find and understand them.",
     source: "auDA, Digital Lives of Australians, 2026.",
   },
   stat: {
     figure: "3 in 4",
-    body: "Australian consumers won't buy from a business online without a website.",
-    source: "auDA research, 2025. This is the gap Voltion closes.",
+    body: "Three in four Australian consumers say they will only buy online from a business that has a website. A website matters most if you want customers to order or pay online.",
+    source: "auDA research, 2025.",
   },
   points: [
     {
-      title: "No handoffs",
-      body: "Voltion takes the call, builds the site, and hands it over at launch.",
+      title: "One point of contact",
+      body: "I take your call, build your site and hand it over at launch. You can raise questions with me directly.",
     },
     {
-      title: "Shaped around the business",
-      body: "Voltion starts every site from what the business actually needs, so it looks and works like theirs, not a generic build.",
+      title: "Built around your business",
+      body: "I start with what your business needs and what your customers look for. Those details guide the pages, layout and wording.",
     },
     {
       title: "Revisions until it's right",
-      body: "Voltion keeps refining the design through the review call until the business is genuinely happy with it, before the site ever goes live.",
+      body: "I keep refining the design after our review call until you are happy with it. I publish the site once you approve it.",
     },
   ],
 };
@@ -98,38 +103,38 @@ export const about = {
 export const faq = [
   {
     q: "How much does a website cost?",
-    a: "It depends on the number of pages and what the site needs to do — a five-page booking site costs more to build than a three-page brochure site. Every quote is agreed as a fixed price on the free call, before any work starts, so there's a number to compare against other quotes rather than a range to guess from.",
+    a: "A one-page site starts from A$500, and a site of up to five pages starts from A$900. I agree a fixed quote with you on the free call before I start work. You pay domain and hosting costs directly to the providers.",
   },
   {
     q: "How long does a project take?",
-    a: "Most first versions are ready within two to three weeks of the first call, depending on how many pages and features the site needs. Bigger or more complex sites can take longer — that gets confirmed once Voltion understands the scope.",
+    a: "I usually finish a first version within two to three weeks of our first call. Larger or more complex sites can take longer, and I confirm the timing once I understand the scope.",
   },
   {
     q: "What if I don't like the design?",
-    a: "The review call exists for exactly that. Voltion presents the finished site, takes feedback on the spot, and keeps refining it until it's actually right — nothing goes live until the business is happy with it.",
+    a: "Tell me what you want changed during our review call. I keep refining the design and publish it once you are happy.",
   },
   {
     q: "Do I need to know what I want already?",
-    a: "No. A rough sense of the business and what the site needs to achieve is enough to start. Voltion asks the right questions on the call and turns that into a proper design.",
+    a: "A rough idea of your business and your goals is enough to start. I ask questions on the call and turn your answers into a design.",
   },
   {
     q: "What happens after launch?",
-    a: "The website is handed over to the business, which owns the site and its accounts. Voltion's fee is one-off; domain and hosting costs are paid directly to the providers.",
+    a: "I hand the website and its accounts to you. My fee is a one-off charge, and you pay domain and hosting costs directly to the providers.",
   },
 ];
 
 export const advantages = [
   {
-    title: "Stand out simply by having one",
-    body: "56% of Australian small businesses now have a website, up from 49% the year before. The businesses still without one are increasingly the exception, not the norm.",
+    title: "Give your business a clear presence",
+    body: "auDA found that 56% of Australian small businesses have a website, up from 49% a year earlier. A website helps you present your services alongside competitors who already have one.",
   },
   {
     title: "Customers check before they call",
-    body: "Most people look a business up online before ever picking up the phone. A clear, professional site answers their questions before they have to ask.",
+    body: "Customers often look up a business before they get in touch. Your site can answer common questions about services, hours and location.",
   },
   {
-    title: "Google can only recommend what it can read",
-    body: "Search engines can't send customers to a business with no website. Being properly built and indexed is what makes a business findable in the first place.",
+    title: "Help people find you on Google",
+    body: "A well-built website gives Google clear information about your business. Search rankings still depend on competition and other factors.",
   },
 ];
 
@@ -138,7 +143,7 @@ export const clientWork = [
   {
     name: "Itek Itek",
     kind: "Halal roast duck restaurant, KL Gateway Mall, Kuala Lumpur",
-    body: "A website for a JAKIM-certified halal roast duck restaurant, in English, Malay and Chinese: signature dishes and full menu, an online ordering link, corporate bento orders through WhatsApp, and opening hours with directions.",
+    body: "I built this website for a JAKIM-certified halal roast duck restaurant in English, Malay and Chinese. Customers can read the menu, order online, arrange corporate bento orders through WhatsApp and find opening hours and directions.",
     tags: ["Restaurant", "3 languages", "Online ordering link", "WhatsApp orders"],
     href: "https://www.itekitek.com",
     desktop: "/work/itek-itek-desktop.png",
@@ -150,7 +155,7 @@ export const work = [
   {
     name: "Brownview Landscaping",
     kind: "Landscape design & construction, Sydney",
-    body: "A six-page site for a landscaping business built to turn visitors into quote requests: a filterable project portfolio with drag-to-compare before/after sliders, a full quote form with budget and timeframe fields that emails the business directly, and animated trust stats. Warm, earthy palette instead of the generic green-and-stock-photo look most trade sites default to.",
+    body: "This six-page demo helps a landscaping business collect quote requests. It includes a filterable project gallery, before-and-after sliders and a form that sends budget and timing details to the business.",
     tags: ["Trades", "6 pages", "Quote form", "Before/after gallery"],
     href: "https://brownview-demo.vercel.app",
     desktop: "/work/brownview-desktop.png",
@@ -159,7 +164,7 @@ export const work = [
   {
     name: "Ironbark Studio",
     kind: "Reformer Pilates & strength studio, Marrickville",
-    body: "A five-page site for a boutique studio serious about small classes: hard caps on every session, six-week progressive training blocks, and pricing built around a two-week trial instead of a hard membership sell. Six class types written in a real coach's voice, and an enquiry form that emails the studio directly through Web3Forms — no bookings lost to a generic contact form.",
+    body: "This five-page demo presents a small studio with capped classes, six-week training blocks and a two-week trial. It describes six class types and sends enquiries to the studio through Web3Forms.",
     tags: ["Boutique fitness", "5 pages", "Enquiry form", "Trial offer"],
     href: "https://ironbark-studio-demo.vercel.app",
     desktop: "/work/ironbark-desktop.png",
@@ -168,7 +173,7 @@ export const work = [
   {
     name: "Salon Mara",
     kind: "Boutique hair studio, Newtown",
-    body: "Five pages built for a one-chair salon: a full price list, a booking enquiry form that emails the salon directly through Web3Forms, and a gallery that carries the visual weight most salon sites skip. Warm, editorial palette instead of a generic beauty-brand look.",
+    body: "This five-page demo suits a one-chair salon and includes a price list, photo gallery and booking enquiry form. The form sends each request to the salon through Web3Forms.",
     tags: ["Personal services", "5 pages", "Enquiry form", "Price list"],
     href: "https://salon-mara-demo.vercel.app",
     desktop: "/work/salon-mara-desktop.png",

@@ -16,7 +16,7 @@ export default function Home() {
           <Link href="/services/" className="btn-ghost">See how it works</Link>
         </div>
         <p className="mt-7 text-sm text-ink-soft">
-          Based in {site.location}.
+          I am based in {site.location}. You can call or send an enquiry online.
         </p>
       </section>
 
@@ -24,7 +24,7 @@ export default function Home() {
 
       {/* Why bother with a website at all */}
       <section className="wrap pb-14 sm:pb-20">
-        <h2 className="display max-w-2xl text-3xl sm:text-4xl">Why it's worth having one</h2>
+        <h2 className="display max-w-2xl text-3xl sm:text-4xl">Why your business needs a website</h2>
         <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-3">
           {advantages.map((a, i) => (
             <Reveal key={a.title} delay={i * 80}>
@@ -41,8 +41,8 @@ export default function Home() {
       <section className="wrap pb-14 sm:pb-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="display max-w-xl text-3xl sm:text-4xl">Recent work</h2>
-            <p className="mt-2 text-sm text-ink-soft">Self-built demos, not paid client work — see what a finished site actually looks like.</p>
+            <h2 className="display max-w-xl text-3xl sm:text-4xl">Demo websites</h2>
+            <p className="mt-2 text-sm text-ink-soft">I built these demos myself to show how a finished site can look and work. You can open each one and try it.</p>
           </div>
           <Link href="/projects/" className="text-sm font-semibold text-amber hover:underline">
             See all projects →
@@ -87,7 +87,7 @@ export default function Home() {
       {/* Promises — NORVO, condensed */}
       <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
         <div className="wrap">
-          <h2 className="display max-w-3xl text-4xl sm:text-5xl">What you get, every time</h2>
+          <h2 className="display max-w-3xl text-4xl sm:text-5xl">What your website includes</h2>
           <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {promises.map((p, i) => (
               <Reveal key={p.title} delay={i * 80}>
@@ -111,8 +111,8 @@ export default function Home() {
       <section className="wrap py-14 sm:py-20">
         <Reveal className="flex flex-col items-start gap-8 rounded-3xl border border-line bg-white/[0.02] p-10 transition-colors hover:border-amber/50 sm:flex-row sm:items-center sm:justify-between sm:p-14">
           <div>
-            <h2 className="display text-3xl sm:text-4xl">Ready to talk about the business?</h2>
-            <p className="mt-3 max-w-md text-ink-soft">Fifteen minutes, no charge, no obligation.</p>
+            <h2 className="display text-3xl sm:text-4xl">Talk to me about your business</h2>
+            <p className="mt-3 max-w-md text-ink-soft">The first call takes about 15 minutes. It is free and you are under no obligation.</p>
           </div>
           <Link href="/contact/" className="btn-amber whitespace-nowrap">Get a free quote</Link>
         </Reveal>

@@ -9,9 +9,9 @@ export default function Contact() {
     <main id="main">
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Contact</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Tell Voltion about the business.</h1>
+        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Tell me about your business</h1>
         <p className="lede mt-6 max-w-xl">
-          Send through what's needed and Voltion will be in touch shortly with a price and a timeline.
+          Tell me what you need from your website. I will get in touch to discuss the price and timing.
         </p>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">

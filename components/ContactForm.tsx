@@ -47,9 +47,9 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className="rounded-2xl border border-line bg-white/5 p-8">
-        <p className="text-xl font-semibold text-white">Thanks. That has come through.</p>
+        <p className="text-xl font-semibold text-white">Your enquiry is on its way</p>
         <p className="mt-2 text-ink-soft">
-          Expect a reply within one business day. If it's urgent, call {site.phoneDisplay}.
+          I aim to reply within one business day. You can call {site.phoneDisplay} if your question is urgent.
         </p>
       </div>
     );
@@ -92,7 +92,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
-          placeholder="A few lines is plenty. Mention if you already have a logo, photos or a domain."
+          placeholder="A few lines are enough. Tell me if you already have a logo, photos or a domain."
           className={field}
         />
       </div>
@@ -104,7 +104,7 @@ export default function ContactForm() {
       </div>
       {status === "error" && (
         <p className="text-sm text-white">
-          That didn't send. Email {site.email} directly and it'll be picked up from there.
+          Your message did not send. Please email it to {site.email}.
         </p>
       )}
     </form>

@@ -32,8 +32,8 @@ export default function ProjectShowcase() {
     <section className="wrap py-14 sm:py-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Recent work</p>
-          <h2 className="display mt-3 text-3xl sm:text-4xl">Real sites, not mockups.</h2>
+          <p className="eyebrow">My work</p>
+          <h2 className="display mt-3 text-3xl sm:text-4xl">Websites you can visit</h2>
         </div>
         <Link
           href="/projects/"

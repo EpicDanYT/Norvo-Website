@@ -66,8 +66,8 @@ export default function Projects() {
     <main id="main">
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Projects</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Live client websites.</h1>
-        <p className="lede mt-6 max-w-xl">Websites Voltion has built for real businesses, online now.</p>
+        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Client work</h1>
+        <p className="lede mt-6 max-w-xl">This is a website I built for a client. You can read about the project and visit the live site.</p>
       </section>
 
       <section className="wrap pb-20 sm:pb-28">
@@ -77,9 +77,9 @@ export default function Projects() {
       </section>
 
       <section className="wrap pb-12">
-        <h2 className="display max-w-3xl text-3xl sm:text-5xl">Demo builds, live and fully working.</h2>
+        <h2 className="display max-w-3xl text-3xl sm:text-5xl">Demo websites</h2>
         <p className="lede mt-6 max-w-xl">
-          These are self-built demo sites, not paid client work — built to show exactly what a finished site looks and works like.
+          I built these sites as demonstrations, without a paying client. You can visit them to see how the layouts and features work.
         </p>
       </section>
 
@@ -90,7 +90,7 @@ export default function Projects() {
 
         <div className="mt-16 rounded-3xl border border-dashed border-line p-10 sm:p-16">
           <p className="text-lg text-ink-soft">
-            More projects land here as they launch. In the meantime, get in touch and Voltion will start on the next one.
+            I will add more projects as I launch them. Get in touch if you would like to discuss a website for your business.
           </p>
           <Link href="/contact/" className="btn-amber mt-8 inline-flex">Get a free quote</Link>
         </div>
