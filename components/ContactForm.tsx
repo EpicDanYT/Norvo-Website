@@ -92,7 +92,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
-          placeholder="A few lines are enough. Tell me if you already have a logo, photos or a domain."
+          placeholder="Type here"
           className={field}
         />
       </div>
