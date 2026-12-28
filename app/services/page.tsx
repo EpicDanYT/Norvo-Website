@@ -14,15 +14,12 @@ export default function Services() {
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Services</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">
-          <Rise text="Website design, build and launch" />
+          <Rise text="Website design service" />
         </h1>
-        <p className="lede mt-6 max-w-2xl">
-          I design your site around your business and help you publish it. You own it once I hand it over.
-        </p>
       </section>
 
       <section className="wrap pb-14 sm:pb-20">
-        <h2 className="display text-3xl sm:text-4xl">Web design services</h2>
+        <h2 className="display text-3xl sm:text-4xl">Fixed prices, one-off fee</h2>
         <ul className="mt-9 grid gap-6 sm:grid-cols-2">
           {packages.map((p) => (
             <li key={p.name} className="rounded-2xl border border-line p-6">
