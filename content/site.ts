@@ -84,9 +84,9 @@ export const about = {
     source: "auDA, Digital Lives of Australians, 2026.",
   },
   stat: {
-    figure: "3 in 4",
-    body: "Three in four Australian consumers say they will only buy online from a business that has a website. A website matters most if you want customers to order or pay online.",
-    source: "auDA research, 2025.",
+    figure: "72%",
+    body: "Almost three in four Australian consumers say they will only buy online from a business that has a website. A website matters most if you want customers to order or pay online.",
+    source: "auDA, Why .au?, 2026.",
   },
   points: [
     {
@@ -98,8 +98,8 @@ export const about = {
       body: "I start with what your business needs and what your customers look for. Those details guide the pages, layout and wording.",
     },
     {
-      title: "Revisions until it's right",
-      body: "I keep refining the design after our review call until you are happy with it. I publish the site once you approve it.",
+      title: "Three rounds of changes",
+      body: "You get three rounds of changes before launch. Send your changes as one list each round, and I will update the design. I publish the site once you approve it.",
     },
   ],
 };
@@ -149,6 +149,7 @@ export const clientWork = [
     kind: "Halal roast duck restaurant, KL Gateway Mall, Kuala Lumpur",
     body: "I built this website for a JAKIM-certified halal roast duck restaurant in English, Malay and Chinese. Customers can read the menu, order online, arrange corporate bento orders through WhatsApp and find opening hours and directions.",
     tags: ["Restaurant", "3 languages", "Online ordering link", "WhatsApp orders"],
+    feedback: "The Itek Itek team says the website is user friendly and interactive, and that it clearly tells the story of Itek Itek.",
     href: "https://www.itekitek.com",
     desktop: "/work/itek-itek-desktop.png",
     mobile: "/work/itek-itek-mobile.png",
