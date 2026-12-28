@@ -67,7 +67,6 @@ export default function Projects() {
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Projects</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Client work</h1>
-        <p className="lede mt-6 max-w-xl">This is a website I built for a client. You can read about the project and visit the live site.</p>
       </section>
 
       <section className="wrap pb-20 sm:pb-28">
@@ -78,9 +77,6 @@ export default function Projects() {
 
       <section className="wrap pb-12">
         <h2 className="display max-w-3xl text-3xl sm:text-5xl">Demo websites</h2>
-        <p className="lede mt-6 max-w-xl">
-          I built these sites as demonstrations, without a paying client. You can visit them to see how the layouts and features work.
-        </p>
       </section>
 
       <section className="wrap pb-20 sm:pb-28">
