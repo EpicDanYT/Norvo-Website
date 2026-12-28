@@ -36,7 +36,7 @@ export const promises = [
   },
   {
     title: "Your site, handed over",
-    body: "I connect your domain and publish the site. You receive the website and its accounts, with no monthly fee to me.",
+    body: "I will guide you through setting up and connecting your domain and publishing your website. You pay for your own domain and hosting, and you keep the website and its accounts.",
   },
 ];
 
