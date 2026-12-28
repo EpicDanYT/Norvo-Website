@@ -1,3 +1,4 @@
+import { Rise, CountText } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { about, site } from "@/content/site";
@@ -10,10 +11,10 @@ export default function About() {
     <main id="main">
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">About</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">{about.heading}</h1>
+        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl"><Rise text={about.heading} /></h1>
         <p className="lede mt-6 max-w-2xl">{about.intro}</p>
 
-        <p className="mt-8 max-w-2xl body-text">{about.story.body}</p>
+        <p className="mt-8 max-w-2xl body-text"><CountText text={about.story.body} /></p>
         <p className="mt-2 text-sm text-ink-soft">{about.story.source}</p>
 
         <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-line bg-white/[0.02] p-8 sm:flex-row sm:items-center sm:gap-10 sm:p-10">

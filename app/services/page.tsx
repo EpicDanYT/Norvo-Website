@@ -1,3 +1,4 @@
+import { Rise } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { packages, promises, steps, site } from "@/content/site";
@@ -13,7 +14,7 @@ export default function Services() {
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Services</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">
-          Website design, build and launch
+          <Rise text="Website design, build and launch" />
         </h1>
         <p className="lede mt-6 max-w-2xl">
           I design your site around your business and help you publish it. You own it once I hand it over.
@@ -37,7 +38,7 @@ export default function Services() {
       <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
         <div className="wrap">
           <h2 className="display text-3xl sm:text-4xl">What's included</h2>
-          <ul className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2">
             {promises.map((p, i) => (
               <Reveal key={p.title} delay={i * 80}>
                 <li className="group rounded-2xl border border-transparent p-1 transition-colors hover:border-line">
@@ -57,9 +58,7 @@ export default function Services() {
         <h2 className="display text-3xl sm:text-4xl">How it works</h2>
         <p className="body-text mt-3 max-w-xl">The process has five steps. It starts with your enquiry and ends when I hand over your site.</p>
         <div className="mt-10">
-          <Reveal>
-            <FlowChart steps={steps} />
-          </Reveal>
+          <FlowChart steps={steps} />
         </div>
       </section>
 

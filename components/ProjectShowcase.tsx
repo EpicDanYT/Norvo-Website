@@ -1,3 +1,4 @@
+import { Unmask } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
 import { work } from "@/content/site";
@@ -20,7 +21,7 @@ function BrowserFrame({
         <span className="h-2 w-2 rounded-full bg-white/15" />
         <span className="h-2 w-2 rounded-full bg-white/15" />
       </div>
-      <Image src={src} alt={alt} width={1400} height={924} className="w-full" />
+      <Unmask><Image src={src} alt={alt} width={1400} height={924} className="w-full" /></Unmask>
     </div>
   );
 }

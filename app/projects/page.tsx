@@ -1,3 +1,4 @@
+import { Rise, Unmask } from "@/components/Motion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,13 +37,13 @@ function Project({ w }: { w: (typeof work)[number] }) {
   
         <div className="relative">
           <div className="overflow-hidden rounded-2xl border border-line bg-white/[0.02]">
-            <Image
+            <Unmask><Image
               src={w.desktop}
               alt={`Desktop view of the ${w.name} website`}
               width={1400}
               height={924}
               className="w-full"
-            />
+            /></Unmask>
           </div>
           {w.mobile && (
             <div className="absolute -bottom-10 -left-8 hidden w-[26%] overflow-hidden rounded-xl border border-line bg-paper shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] sm:block">
@@ -66,7 +67,7 @@ export default function Projects() {
     <main id="main">
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Projects</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">Client work</h1>
+        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl"><Rise text="Client work" /></h1>
       </section>
 
       <section className="wrap pb-20 sm:pb-28">

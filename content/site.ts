@@ -23,16 +23,20 @@ export const site = {
 
 export const promises = [
   {
-    title: "User-friendly and interactive",
-    body: "I design clear layouts so your customers can find what they need. I keep each page simple and leave out features your business has no use for.",
+    title: "A site that works on phones",
+    body: "You get pages that fit phone, tablet and desktop screens. Customers can tap to call you, read your services and find your hours and location.",
   },
   {
-    title: "Google-ready from day one",
-    body: "I give each page a clear title, a tidy structure and fast loading times. I also help you set up your Google Business Profile.",
+    title: "Set up for Google",
+    body: "I write a title and description for each page using your services and suburb. I also help you set up your Google Business Profile so customers can find you on Maps.",
   },
   {
-    title: "Enquiries land in your inbox",
-    body: "Your enquiry form sends each message to your business email through Web3Forms. I set it up and show you how it works.",
+    title: "Enquiries in your inbox",
+    body: "I add a contact form that sends each message to your business email. I test it with you before the site goes live.",
+  },
+  {
+    title: "Your site, handed over",
+    body: "I connect your domain and publish the site. You receive the website and its accounts, with no monthly fee to me.",
   },
 ];
 

@@ -1,3 +1,4 @@
+import { Rise, Unmask, CountText } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
 import { site, promises, work, advantages } from "@/content/site";
@@ -9,7 +10,7 @@ export default function Home() {
     <main id="main">
       {/* Hero */}
       <section className="wrap pb-14 pt-10 sm:pb-20 sm:pt-16">
-        <h1 className="display max-w-4xl text-[12vw] sm:text-6xl lg:text-[5rem]">{site.headline}</h1>
+        <h1 className="display max-w-4xl text-[12vw] sm:text-6xl lg:text-[5rem]"><Rise text={site.headline} /></h1>
         <p className="lede mt-8 max-w-2xl">{site.subhead}</p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link href="/contact/" className="btn-amber">Get a free quote</Link>
@@ -30,7 +31,7 @@ export default function Home() {
             <Reveal key={a.title} delay={i * 80}>
               <li>
                 <h3 className="text-xl font-semibold text-white">{a.title}</h3>
-                <p className="mt-2 body-text">{a.body}</p>
+                <p className="mt-2 body-text"><CountText text={a.body} /></p>
               </li>
             </Reveal>
           ))}
@@ -66,13 +67,13 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="overflow-hidden">
-                  <Image
+                  <Unmask><Image
                     src={w.desktop}
                     alt={`${w.name} website homepage`}
                     width={1400}
                     height={924}
                     className="w-full transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                  /></Unmask>
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold text-white">{w.name}</h3>
@@ -88,7 +89,7 @@ export default function Home() {
       <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
         <div className="wrap">
           <h2 className="display max-w-3xl text-4xl sm:text-5xl">What your website includes</h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
             {promises.map((p, i) => (
               <Reveal key={p.title} delay={i * 80}>
                 <li>
