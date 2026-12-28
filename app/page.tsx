@@ -21,8 +21,6 @@ export default function Home() {
         </p>
       </section>
 
-      <ProjectShowcase />
-
       {/* Why bother with a website at all */}
       <section className="wrap pb-14 sm:pb-20">
         <h2 className="display max-w-2xl text-3xl sm:text-4xl">Why your business needs a website</h2>
@@ -37,6 +35,31 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      {/* Promises — NORVO, condensed */}
+      <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
+        <div className="wrap">
+          <h2 className="display max-w-3xl text-4xl sm:text-5xl">What your website includes</h2>
+          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            {promises.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80}>
+                <li>
+                  <div className="flex items-baseline gap-3">
+                    <span className="display text-4xl text-amber transition-transform hover:-translate-y-0.5">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="text-2xl font-semibold text-white">{p.title}</h3>
+                  </div>
+                  <p className="mt-3 body-text">{p.body}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+          <Link href="/services/" className="mt-10 inline-block text-sm font-semibold text-amber hover:underline">
+            See the full process →
+          </Link>
+        </div>
+      </section>
+
+      <ProjectShowcase />
 
       {/* Recent work — browser-mockup showcase */}
       <section className="wrap pb-14 sm:pb-20">
@@ -82,29 +105,6 @@ export default function Home() {
               </a>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* Promises — NORVO, condensed */}
-      <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
-        <div className="wrap">
-          <h2 className="display max-w-3xl text-4xl sm:text-5xl">What your website includes</h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            {promises.map((p, i) => (
-              <Reveal key={p.title} delay={i * 80}>
-                <li>
-                  <div className="flex items-baseline gap-3">
-                    <span className="display text-4xl text-amber transition-transform hover:-translate-y-0.5">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="text-2xl font-semibold text-white">{p.title}</h3>
-                  </div>
-                  <p className="mt-3 body-text">{p.body}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-          <Link href="/services/" className="mt-10 inline-block text-sm font-semibold text-amber hover:underline">
-            See the full process →
-          </Link>
         </div>
       </section>
 
