@@ -13,10 +13,10 @@ export default function Services() {
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">Services</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">
-          A website built, launched, and looked after.
+          A website built, launched, and handed over.
         </h1>
         <p className="lede mt-6 max-w-2xl">
-          One service, done properly: a site designed around the business, built to be found, and kept current after it goes live.
+          One service, done properly: a site designed around the business, built to be found, and owned by the business once it goes live.
         </p>
       </section>
 

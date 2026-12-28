@@ -18,7 +18,7 @@ const fg = localFont({
 
 const title = `${site.name}: Websites for ${site.location} businesses`;
 const description =
-  "Fast, professional websites for local Sydney businesses, built, launched and looked after end to end.";
+  "Fast, professional websites for local Sydney businesses, built and launched end to end.";
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },

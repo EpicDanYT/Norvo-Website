@@ -34,10 +34,6 @@ export const promises = [
     title: "Enquiries land in your inbox",
     body: "Every enquiry form sends straight to the business's email through Web3Forms, so nothing gets missed in a placeholder form. Voltion sets this up and walks through how it works.",
   },
-  {
-    title: "Ongoing care",
-    body: "Voltion handles new updates the same day a message comes in, for $100/month — a set number of small changes included, no code required on your end.",
-  },
 ];
 
 export const steps = [
@@ -58,8 +54,8 @@ export const steps = [
     body: "Voltion presents the finished website and asks for feedback directly. Changes get listed on the spot and made straight after the call.",
   },
   {
-    title: "Launch and ongoing support",
-    body: "Voltion sets up the domain, puts the site live, and keeps it hosted and backed up. Support stays available whenever it's needed after that.",
+    title: "Launch and handover",
+    body: "Voltion helps set up the domain, puts the site live and hands it over. The business owns the website and its accounts.",
   },
 ];
 
@@ -86,7 +82,7 @@ export const about = {
   points: [
     {
       title: "No handoffs",
-      body: "Voltion takes the call, builds the site, and stays reachable after launch.",
+      body: "Voltion takes the call, builds the site, and hands it over at launch.",
     },
     {
       title: "Shaped around the business",
@@ -118,7 +114,7 @@ export const faq = [
   },
   {
     q: "What happens after launch?",
-    a: "Voltion keeps the site hosted, backed up, and handles new updates for $100/month — a set number of small changes included each month, anything bigger quoted separately. No code required on your end.",
+    a: "The website is handed over to the business, which owns the site and its accounts. Voltion's fee is one-off; domain and hosting costs are paid directly to the providers.",
   },
 ];
 
