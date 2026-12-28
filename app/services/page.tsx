@@ -29,7 +29,6 @@ export default function Services() {
             </li>
           ))}
         </ul>
-        <p className="body-text mt-6">I confirm your exact price on the free call. You can decide whether to go ahead before I start any work.</p>
       </section>
 
       <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
