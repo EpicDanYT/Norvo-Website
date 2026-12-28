@@ -137,6 +137,19 @@ export const advantages = [
   },
 ];
 
+// Real client websites (shown above the demos on the Projects page)
+export const clientWork = [
+  {
+    name: "Itek Itek",
+    kind: "Halal roast duck restaurant, KL Gateway Mall, Kuala Lumpur",
+    body: "A website for a JAKIM-certified halal roast duck restaurant, in English, Malay and Chinese: signature dishes and full menu, an online ordering link, corporate bento orders through WhatsApp, and opening hours with directions.",
+    tags: ["Restaurant", "3 languages", "Online ordering link", "WhatsApp orders"],
+    href: "https://www.itekitek.com",
+    desktop: "/work/itek-itek-desktop.png",
+    mobile: "/work/itek-itek-mobile.png",
+  },
+];
+
 export const work = [
   {
     name: "Brownview Landscaping",
