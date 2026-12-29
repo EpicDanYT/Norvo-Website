@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaInstagram } from "react-icons/fa6";
 import { site, nav } from "@/content/site";
 
 export default function Footer() {
@@ -8,9 +9,11 @@ export default function Footer() {
         <div>
           <span className="display text-2xl">voltion<span className="text-amber">.</span></span>
           <p className="mt-2 text-sm text-ink-soft">Voltion designs websites in {site.location}, NSW. Get in touch for a free quote.</p>
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <a href={`tel:${site.phoneE164}`} className="font-semibold text-amber hover:underline">{site.phoneDisplay}</a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="font-semibold text-amber hover:underline">Instagram @voltionhq</a>
+            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Voltion on Instagram" className="inline-flex h-10 w-10 items-center justify-center text-amber hover:text-white">
+              <FaInstagram aria-hidden="true" className="h-6 w-6" />
+            </a>
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
