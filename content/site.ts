@@ -18,7 +18,7 @@ export const site = {
 
   url: "https://www.voltion.com.au",
 
-  headline: "Websites for local businesses in Sydney",
+  headline: "Websites for local businesses in Australia",
   subhead: "Voltion designs and builds websites that show customers what you offer and how to reach you. You can get on with running your business.",
 } as const;
 

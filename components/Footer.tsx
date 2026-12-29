@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="wrap grid gap-10 py-14 sm:grid-cols-[1.6fr_1fr_1.2fr]">
         <div>
           <span className="display text-3xl">voltion<span className="text-amber">.</span></span>
-          <p className="mt-3 max-w-xs text-sm text-ink-soft">Voltion designs websites for local businesses in {site.location}, NSW.</p>
+          <p className="mt-3 max-w-xs text-sm text-ink-soft">Voltion designs websites for local businesses across Australia.</p>
           <div className="mt-5 flex gap-3">
             <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Voltion on WhatsApp" className={icon}>
               <FaWhatsapp aria-hidden="true" className="h-5 w-5" />

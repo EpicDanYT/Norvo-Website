@@ -16,9 +16,9 @@ const fg = localFont({
   display: "swap",
 });
 
-const title = `${site.name}: Websites for ${site.location} businesses`;
+const title = `${site.name}: Websites for Australian businesses`;
 const description =
-  "Voltion designs and builds websites for local businesses in Sydney. Get in touch for a free quote.";
+  "Voltion designs and builds websites for local businesses across Australia. Get in touch for a free quote.";
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },
@@ -32,7 +32,7 @@ const jsonLd = {
   name: site.name,
   description,
   email: site.email,
-  areaServed: { "@type": "City", name: "Sydney" },
+  areaServed: { "@type": "Country", name: "Australia" },
   address: { "@type": "PostalAddress", addressLocality: "Sydney", addressRegion: "NSW", addressCountry: "AU" },
   serviceType: "Web design and development",
 };
