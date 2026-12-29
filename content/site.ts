@@ -23,19 +23,19 @@ export const site = {
 
 export const promises = [
   {
-    title: "A site that works on phones",
+    title: "Compatibility",
     body: "You get pages that fit phone, tablet and desktop screens. Customers can tap to call you, read your services and find your hours and location.",
   },
   {
-    title: "Set up for Google",
+    title: "Searchability",
     body: "I write a title and description for each page using your services and suburb. I also help you set up your Google Business Profile so customers can find you on Maps.",
   },
   {
-    title: "Enquiries in your inbox",
+    title: "Communication",
     body: "I add a contact form that sends each message to your business email. I test it with you before the site goes live.",
   },
   {
-    title: "Your site, handed over",
+    title: "Ownership",
     body: "I will guide you through setting up and connecting your domain and publishing your website. You pay for your own domain and hosting, and you keep the website and its accounts.",
   },
 ];
