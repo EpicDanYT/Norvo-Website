@@ -1,6 +1,5 @@
 "use client";
 
-import { FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { useState } from "react";
 import { site } from "@/content/site";
 
@@ -101,20 +100,6 @@ export default function ContactForm() {
         <button type="submit" disabled={status === "sending"} className="btn-amber disabled:opacity-60">
           {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-      </div>
-      <div className="mt-3 rounded-2xl border border-line bg-white/[0.02] p-6">
-        <p className="text-lg font-semibold text-white">Prefer to talk?</p>
-        <p className="mt-1 text-sm text-ink-soft">Call or send a WhatsApp message for a free quote.</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a href={`tel:${site.phoneE164}`} className="btn-ghost inline-flex items-center gap-2">
-            <FaPhone aria-hidden="true" className="h-4 w-4 text-amber" />
-            Call {site.phoneDisplay}
-          </a>
-          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn-ghost inline-flex items-center gap-2">
-            <FaWhatsapp aria-hidden="true" className="h-5 w-5 text-amber" />
-            WhatsApp
-          </a>
-        </div>
       </div>
       {status === "error" && (
         <p className="text-sm text-white">
