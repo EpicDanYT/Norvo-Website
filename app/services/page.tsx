@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { packages, promises, steps, site } from "@/content/site";
 import FlowChart from "@/components/FlowChart";
+import PackageCards from "@/components/PackageCards";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 
@@ -20,15 +21,7 @@ export default function Services() {
 
       <section className="wrap pb-14 sm:pb-20">
         <h2 className="display text-3xl sm:text-4xl">Packages</h2>
-        <ul className="mt-9 grid gap-6 sm:grid-cols-2">
-          {packages.map((p) => (
-            <li key={p.name} className="rounded-2xl border border-line p-6">
-              <h3 className="text-2xl font-semibold text-white">{p.name}</h3>
-              <p className="display mt-3 text-4xl text-amber">{p.price}</p>
-              <p className="mt-3 body-text">{p.body}</p>
-            </li>
-          ))}
-        </ul>
+        <PackageCards packages={packages} />
       </section>
 
       <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">

@@ -3,47 +3,61 @@ import { useEffect, useRef, useState } from "react";
 
 type Step = { title: string; body: string };
 
-// Arrow connector: horizontal between desktop columns, vertical on mobile.
-function Connector({ on, delay }: { on: boolean; delay: number }) {
-  const draw = { strokeDasharray: 60, strokeDashoffset: on ? 0 : 60, transition: `stroke-dashoffset .6s ease ${delay}ms` };
-  return (
-    <>
-      <div className="hidden items-center justify-center lg:flex" aria-hidden>
-        <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
-          <path style={draw} d="M2 12h30M24 4l8 8-8 8" stroke="#D9A24B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-      <div className="flex justify-center py-2 lg:hidden" aria-hidden>
-        <svg width="24" height="32" viewBox="0 0 24 32" fill="none">
-          <path style={draw} d="M12 2v22M4 16l8 8 8-8" stroke="#D9A24B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-    </>
-  );
-}
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
+// An amber line fills as the visitor scrolls: across the top on desktop, down the side on mobile.
 export default function FlowChart({ steps }: { steps: readonly Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const [on, setOn] = useState(false);
+  const [progress, setProgress] = useState(1);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const wide = window.matchMedia("(min-width: 1024px)").matches;
+        setProgress(wide
+          ? clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.6))
+          : clamp((innerHeight * 0.75 - r.top) / (r.height * 0.85)));
+      });
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => { removeEventListener("scroll", update); removeEventListener("resize", update); cancelAnimationFrame(frame); };
   }, []);
+
   return (
-    <ol ref={ref} className="flex flex-col lg:flex-row lg:items-stretch">
-      {steps.map((s, i) => (
-        <li key={s.title} className="contents">
-          <div style={{ transitionDelay: `${i * 260}ms` }} className={`${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} duration-700 flex flex-1 flex-col rounded-3xl border border-line bg-white/[0.03] p-7 transition-all hover:border-amber/60 sm:p-8`}>
-            <span className="display text-3xl text-amber">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">{s.title}</h3>
-            <p className="mt-3 body-text text-base sm:text-lg">{s.body}</p>
-          </div>
-          {i < steps.length - 1 && <Connector on={on} delay={i * 260 + 180} />}
-        </li>
-      ))}
+    <ol ref={ref} className="grid gap-6 lg:grid-cols-5">
+      {steps.map((s, i) => {
+        const at = progress * (steps.length - 1);
+        const lit = progress > 0 && at >= i - 0.02;
+        const fill = clamp(at - i);
+        return (
+          <li key={s.title} className="relative pl-10 lg:pl-0 lg:pt-12">
+            <span aria-hidden className={`absolute left-0 top-8 z-10 h-4 w-4 rounded-full border-2 border-amber transition-all duration-300 lg:left-1/2 lg:top-0 lg:-translate-x-1/2 ${lit ? "scale-125 bg-amber shadow-[0_0_18px_rgba(217,162,75,0.8)]" : "bg-ink"}`} />
+            {i < steps.length - 1 && (
+              <>
+                <span aria-hidden className="absolute left-[7px] top-10 h-[calc(100%+0.5rem)] w-0.5 bg-white/10 lg:hidden">
+                  <span className="block h-full w-full origin-top bg-amber" style={{ transform: `scaleY(${fill})` }} />
+                </span>
+                <span aria-hidden className="absolute left-1/2 top-[7px] hidden h-0.5 w-[calc(100%+1.5rem)] bg-white/10 lg:block">
+                  <span className="block h-full w-full origin-left bg-amber" style={{ transform: `scaleX(${fill})` }} />
+                </span>
+              </>
+            )}
+            <div className={`flex h-full flex-col rounded-3xl border p-7 transition-all duration-500 ${lit ? "border-amber/50 bg-white/[0.05] opacity-100" : "border-line bg-white/[0.02] opacity-40"}`}>
+              <span className="display text-3xl text-amber">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">{s.title}</h3>
+              <p className="mt-3 body-text text-base sm:text-lg">{s.body}</p>
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 }
