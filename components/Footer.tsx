@@ -40,7 +40,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap border-t border-line py-5">
-        <p className="text-sm text-ink-soft">© {new Date().getFullYear()} {site.name}</p>
+        <p className="text-sm text-ink-soft">© {new Date().getFullYear()} {site.name} · ABN 75 308 160 423</p>
       </div>
     </footer>
   );
