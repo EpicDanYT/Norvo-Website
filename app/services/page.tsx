@@ -19,7 +19,7 @@ export default function Services() {
       </section>
 
       <section className="wrap pb-14 sm:pb-20">
-        <h2 className="display text-3xl sm:text-4xl">Fixed prices, one-off fee</h2>
+        <h2 className="display text-3xl sm:text-4xl">Packages</h2>
         <ul className="mt-9 grid gap-6 sm:grid-cols-2">
           {packages.map((p) => (
             <li key={p.name} className="rounded-2xl border border-line p-6">
