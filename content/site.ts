@@ -130,15 +130,15 @@ export const faq = [
 
 export const advantages = [
   {
-    title: "Give your business a clear presence",
+    title: "Credibility",
     body: "auDA found that 56% of Australian small businesses have a website, up from 49% a year earlier. A website helps you present your services alongside competitors who already have one.",
   },
   {
-    title: "Customers check before they call",
+    title: "Trust",
     body: "Customers often look up a business before they get in touch. Your site can answer common questions about services, hours and location.",
   },
   {
-    title: "Help people find you on Google",
+    title: "Visibility",
     body: "A well-built website gives Google clear information about your business. Search rankings still depend on competition and other factors.",
   },
 ];
