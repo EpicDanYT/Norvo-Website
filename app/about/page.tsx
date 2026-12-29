@@ -28,7 +28,7 @@ export default function About() {
               <span className="block text-sm font-normal text-ink-soft">Founder of Voltion</span>
             </figcaption>
           </figure>
-          <p className="lede max-w-xl">{about.intro}</p>
+          <p className="max-w-2xl whitespace-pre-line text-lg leading-relaxed text-ink-soft">{about.intro}</p>
         </div>
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2">
