@@ -55,7 +55,7 @@ export const steps = [
   },
   {
     title: "A second call to review it",
-    body: "I show you the finished website and ask what you think. We list any changes on the call, and I make them straight afterwards.",
+    body: "I show you the website on a second call and we list your changes. You get three rounds in total, and you can send the second and third lists by message.",
   },
   {
     title: "Launch and handover",
