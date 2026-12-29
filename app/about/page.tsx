@@ -1,5 +1,6 @@
 import { Rise, CountText } from "@/components/Motion";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { about, site } from "@/content/site";
 import Reveal from "@/components/Reveal";
@@ -12,7 +13,17 @@ export default function About() {
       <section className="wrap py-12 sm:py-16">
         <p className="eyebrow">About</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl"><Rise text={about.heading} /></h1>
-        <p className="lede mt-6 max-w-2xl">{about.intro}</p>
+        <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
+          <Image
+            src="/daniel.jpg"
+            alt="Daniel, founder of Voltion"
+            width={800}
+            height={800}
+            priority
+            className="w-56 shrink-0 rounded-2xl border border-line sm:w-72"
+          />
+          <p className="lede max-w-xl">{about.intro}</p>
+        </div>
 
         <p className="mt-8 max-w-2xl body-text"><CountText text={about.story.body} /></p>
         <p className="mt-2 text-sm text-ink-soft">{about.story.source}</p>
