@@ -28,7 +28,7 @@ export const promises = [
   },
   {
     title: "Searchability",
-    body: "Voltion writes a title and description for each page using your services and suburb. You also get help to you set up your Google Business Profile so customers can find you on Maps.",
+    body: "Voltion writes a title and description for each page using your services and suburb. You also get help to set up your Google Business Profile so customers can find you on Maps.",
   },
   {
     title: "Communication",

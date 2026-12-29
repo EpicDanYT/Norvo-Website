@@ -16,9 +16,6 @@ export default function Home() {
           <Link href="/contact/" className="btn-amber">Get a free quote</Link>
           <Link href="/services/" className="btn-ghost">See how it works</Link>
         </div>
-        <p className="mt-7 text-sm text-ink-soft">
-          Voltion is based in {site.location}. You can call or send an enquiry online.
-        </p>
       </section>
 
       {/* Why bother with a website at all */}
