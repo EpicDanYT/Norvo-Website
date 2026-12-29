@@ -9,6 +9,7 @@ export const site = {
   email: "daniel.ooi@voltion.com.au",
   phoneDisplay: "0484 776 050",
   phoneE164: "+61484776050",
+  instagram: "https://www.instagram.com/voltionhq/",
 
   // Optional: paste a Web3Forms access key (free, 2 min at web3forms.com)
   // to make the contact form send real emails. Leave "" and the form
