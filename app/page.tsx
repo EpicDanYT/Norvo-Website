@@ -65,7 +65,7 @@ export default function Home() {
       <section className="wrap pb-14 sm:pb-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="display max-w-xl text-3xl sm:text-4xl">Demo websites</h2>
+            <h2 className="display max-w-xl text-4xl sm:text-6xl">Demo websites</h2>
             <p className="mt-2 text-sm text-ink-soft">I built these demos myself to show how a finished site can look and work. You can open each one and try it.</p>
           </div>
           <Link href="/projects/" className="text-sm font-semibold text-amber hover:underline">

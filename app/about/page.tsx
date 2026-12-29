@@ -1,4 +1,4 @@
-import { Rise, CountText } from "@/components/Motion";
+import { Rise } from "@/components/Motion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,27 +14,29 @@ export default function About() {
         <p className="eyebrow">About</p>
         <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl"><Rise text={about.heading} /></h1>
         <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
+          <figure className="w-56 shrink-0 sm:w-72">
           <Image
             src="/daniel.jpg"
             alt="Daniel, founder of Voltion"
             width={800}
             height={800}
             priority
-            className="w-56 shrink-0 rounded-2xl border border-line sm:w-72"
+            className="w-full rounded-2xl border border-line"
           />
+            <figcaption className="mt-3 text-lg font-semibold text-white">Daniel Ooi</figcaption>
+          </figure>
           <p className="lede max-w-xl">{about.intro}</p>
         </div>
 
-        <p className="mt-8 max-w-2xl body-text"><CountText text={about.story.body} /></p>
-        <p className="mt-2 text-sm text-ink-soft">{about.story.source}</p>
-
-        <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-line bg-white/[0.02] p-8 sm:flex-row sm:items-center sm:gap-10 sm:p-10">
-          <span className="display shrink-0 text-6xl text-amber sm:text-7xl">{about.stat.figure}</span>
-          <div>
-            <p className="text-lg leading-relaxed text-white sm:text-xl">{about.stat.body}</p>
-            <p className="mt-2 text-sm text-ink-soft">{about.stat.source}</p>
-          </div>
-        </div>
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+          {[about.story, about.stat].map((item) => (
+            <li key={item.figure} className="rounded-3xl border border-line bg-white/[0.02] p-8 sm:p-10">
+              <span className="display text-6xl text-amber sm:text-7xl">{item.figure}</span>
+              <p className="mt-4 text-lg leading-relaxed text-white">{item.body}</p>
+              <p className="mt-3 text-sm text-ink-soft">{item.source}</p>
+            </li>
+          ))}
+        </ul>
 
         <ul className="mt-10 grid gap-10 sm:grid-cols-2">
           {about.points.map((p, i) => (
