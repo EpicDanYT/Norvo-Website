@@ -80,7 +80,7 @@ export const nav = [
 
 export const about = {
   heading: "Websites for local businesses",
-  intro: "Hi, I'm Daniel, a Sydney-based web designer with a background in business analysis. I started Voltion after trying to book a table at a local restaurant and realising they had no website, no menu online and no easy way to reach them.\n\nThrough my work as a business analyst, I have also seen how quickly small businesses lose potential clients when their websites are outdated or confusing. Unclear messaging and poor presentation stop visitors from buying, even when the product or service is great. I built Voltion to give local businesses fast, modern websites that are set up for Google, explain what you offer and make it easy to book or enquire.",
+  intro: "Hi, I'm Daniel. I came to Australia from Malaysia to study, and I now work as a web designer in Sydney with a background in business analysis. I started Voltion after trying to book a table at a local restaurant and realising they had no website, no menu online and no easy way to reach them.\n\nThrough my work as a business analyst, I have also seen how quickly small businesses lose potential clients when their websites are outdated or confusing. Unclear messaging and poor presentation stop visitors from buying, even when the product or service is great. I built Voltion to give local businesses fast, modern websites that are set up for Google, explain what you offer and make it easy to book or enquire.",
   story: {
     figure: "44%",
     body: "Nearly half of Australian small businesses do not have a website, according to auDA research.",

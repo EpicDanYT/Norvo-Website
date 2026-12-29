@@ -28,7 +28,6 @@ export default function Nav() {
               </Link>
             );
           })}
-          <span className="hidden text-sm text-ink-soft lg:inline">{site.phoneDisplay}</span>
           <Link href="/contact/" className="btn-amber !px-5 !py-2.5 text-sm">
             Get a free quote
           </Link>
