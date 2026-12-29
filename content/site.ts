@@ -78,7 +78,7 @@ export const nav = [
 
 export const about = {
   heading: "Websites for local businesses",
-  intro: "I build websites for local businesses that want to look professional online. You deal with me from the first call through to handover.",
+  intro: "I build websites for local businesses that want to look professional online.",
   story: {
     body: "Research from auDA shows that 44% of Australian small businesses do not have a website. I started Voltion to help local businesses give customers an easy way to find and understand them.",
     source: "auDA, Digital Lives of Australians, 2026.",
