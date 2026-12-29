@@ -1,4 +1,4 @@
-import { Rise } from "@/components/Motion";
+import { Rise, CountText } from "@/components/Motion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,7 +23,10 @@ export default function About() {
             priority
             className="w-full rounded-2xl border border-line"
           />
-            <figcaption className="mt-3 text-lg font-semibold text-white">Daniel Ooi</figcaption>
+            <figcaption className="mt-3 text-lg font-semibold text-white">
+              Daniel Ooi
+              <span className="block text-sm font-normal text-ink-soft">Founder of Voltion</span>
+            </figcaption>
           </figure>
           <p className="lede max-w-xl">{about.intro}</p>
         </div>
@@ -31,17 +34,17 @@ export default function About() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2">
           {[about.story, about.stat].map((item) => (
             <li key={item.figure} className="rounded-3xl border border-line bg-white/[0.02] p-8 sm:p-10">
-              <span className="display text-6xl text-amber sm:text-7xl">{item.figure}</span>
+              <span className="display text-6xl text-amber sm:text-7xl"><CountText text={item.figure} /></span>
               <p className="mt-4 text-lg leading-relaxed text-white">{item.body}</p>
               <p className="mt-3 text-sm text-ink-soft">{item.source}</p>
             </li>
           ))}
         </ul>
 
-        <ul className="mt-10 grid gap-10 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-6 sm:grid-cols-3">
           {about.points.map((p, i) => (
             <Reveal key={p.title} delay={i * 80}>
-              <li>
+              <li className="h-full rounded-3xl border border-line bg-white/[0.02] p-8">
                 <h3 className="text-2xl font-semibold text-white">{p.title}</h3>
                 <p className="mt-2 body-text">{p.body}</p>
               </li>
