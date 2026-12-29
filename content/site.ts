@@ -78,9 +78,9 @@ export const nav = [
 
 export const about = {
   heading: "Websites for local businesses",
-  intro: "I build websites for local businesses that want to look professional online.",
+  intro: "Hi, I'm Daniel. I'm based in Sydney and I build websites for local businesses. I became interested in website development when I saw how many small businesses with real potential had no website. I started Voltion to fill that gap at an affordable price, give back to the community and help more small businesses get seen online.",
   story: {
-    body: "Research from auDA shows that 44% of Australian small businesses do not have a website. I started Voltion to help local businesses give customers an easy way to find and understand them.",
+    body: "Research from auDA shows that 44% of Australian small businesses do not have a website.",
     source: "auDA, Digital Lives of Australians, 2026.",
   },
   stat: {
