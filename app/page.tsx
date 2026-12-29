@@ -17,7 +17,7 @@ export default function Home() {
           <Link href="/services/" className="btn-ghost">See how it works</Link>
         </div>
         <p className="mt-7 text-sm text-ink-soft">
-          I am based in {site.location}. You can call or send an enquiry online.
+          Voltion is based in {site.location}. You can call or send an enquiry online.
         </p>
       </section>
 
@@ -66,7 +66,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="display max-w-xl text-4xl sm:text-6xl">Demo websites</h2>
-            <p className="mt-2 text-sm text-ink-soft">I built these demos myself to show how a finished site can look and work. You can open each one and try it.</p>
+            <p className="mt-2 text-sm text-ink-soft">Voltion built these demos to show how a finished site can look and work. You can open each one and try it.</p>
           </div>
           <Link href="/projects/" className="text-sm font-semibold text-amber hover:underline">
             See all projects →
@@ -112,7 +112,7 @@ export default function Home() {
       <section className="wrap py-14 sm:py-20">
         <Reveal className="flex flex-col items-start gap-8 rounded-3xl border border-line bg-white/[0.02] p-10 transition-colors hover:border-amber/50 sm:flex-row sm:items-center sm:justify-between sm:p-14">
           <div>
-            <h2 className="display text-3xl sm:text-4xl">Talk to me about your business</h2>
+            <h2 className="display text-3xl sm:text-4xl">Talk to Voltion about your business</h2>
             <p className="mt-3 max-w-md text-ink-soft">The first call takes about 15 minutes. It is free and you are under no obligation.</p>
           </div>
           <Link href="/contact/" className="btn-amber whitespace-nowrap">Get a free quote</Link>

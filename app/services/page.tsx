@@ -52,7 +52,7 @@ export default function Services() {
 
       <section className="wrap py-14 sm:py-20">
         <h2 className="display text-3xl sm:text-4xl">How it works</h2>
-        <p className="body-text mt-3 max-w-xl">The process has five steps. It starts with your enquiry and ends when I hand over your site.</p>
+        <p className="body-text mt-3 max-w-xl">The process has five steps. It starts with your enquiry and ends when you receive your site.</p>
         <div className="mt-10">
           <FlowChart steps={steps} />
         </div>
@@ -62,7 +62,7 @@ export default function Services() {
         <div className="wrap">
           <h2 className="display text-3xl sm:text-4xl">Common questions</h2>
           <p className="body-text mt-3 max-w-xl">
-            These answers cover price, timing and ownership. You can ask me anything else on the free call.
+            These answers cover price, timing and ownership. You can ask anything else on the free call.
           </p>
           <div className="mt-10">
             <Reveal>

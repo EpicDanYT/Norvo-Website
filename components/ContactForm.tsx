@@ -49,7 +49,7 @@ export default function ContactForm() {
       <div className="rounded-2xl border border-line bg-white/5 p-8">
         <p className="text-xl font-semibold text-white">Your enquiry is on its way</p>
         <p className="mt-2 text-ink-soft">
-          I aim to reply within one business day. You can call {site.phoneDisplay} if your question is urgent.
+          Voltion aims to reply within one business day. You can call {site.phoneDisplay} if your question is urgent.
         </p>
       </div>
     );

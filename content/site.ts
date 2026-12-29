@@ -18,7 +18,7 @@ export const site = {
   url: "https://www.voltion.com.au",
 
   headline: "Websites for local businesses in Sydney",
-  subhead: "I design and build websites that show customers what you offer and how to reach you. You can get on with running your business.",
+  subhead: "Voltion designs and builds websites that show customers what you offer and how to reach you. You can get on with running your business.",
 } as const;
 
 export const promises = [
@@ -28,38 +28,38 @@ export const promises = [
   },
   {
     title: "Searchability",
-    body: "I write a title and description for each page using your services and suburb. I also help you set up your Google Business Profile so customers can find you on Maps.",
+    body: "Voltion writes a title and description for each page using your services and suburb. You also get help to you set up your Google Business Profile so customers can find you on Maps.",
   },
   {
     title: "Communication",
-    body: "I add a contact form that sends each message to your business email. I test it with you before the site goes live.",
+    body: "Your contact form sends each message to your business email. Voltion tests it with you before the site goes live.",
   },
   {
     title: "Ownership",
-    body: "I will guide you through setting up and connecting your domain and publishing your website. You pay for your own domain and hosting, and you keep the website and its accounts.",
+    body: "Voltion will guide you through setting up and connecting your domain and publishing your website. You pay for your own domain and hosting, and you keep the website and its accounts.",
   },
 ];
 
 export const steps = [
   {
     title: "Send an enquiry",
-    body: "Tell me about your business and what you need the website to do. Send any logos, photos or brand files you want me to use.",
+    body: "Describe your business and what you need the website to do. Send any logos, photos or brand files you want Voltion to use.",
   },
   {
     title: "A free 15 minute call",
-    body: "We talk through your goals, pages and design. I give you a quote on the same call, at no charge.",
+    body: "We talk through your goals, pages and design. You get a quote on the same call, at no charge.",
   },
   {
     title: "Voltion builds the website",
-    body: "I usually finish a first version within two to three weeks. Larger sites with more pages or features can take longer.",
+    body: "The first version is usually ready within two to three weeks. Larger sites with more pages or features can take longer.",
   },
   {
     title: "A second call to review it",
-    body: "I show you the website on a second call and we list your changes. You get three rounds in total, and you can send the second and third lists by message.",
+    body: "Voltion shows you the website on a second call and we list your changes. You get three rounds in total, and you can send the second and third lists by message.",
   },
   {
     title: "Launch and handover",
-    body: "I help you set up your domain, publish the site and hand it over. You own the website and its accounts.",
+    body: "Voltion helps you set up your domain, publishes the site and hands it over. You own the website and its accounts.",
   },
 ];
 
@@ -92,15 +92,15 @@ export const about = {
   points: [
     {
       title: "One point of contact",
-      body: "I take your call, build your site and hand it over at launch. You can raise questions with me directly.",
+      body: "The same person takes your call, builds your site and hands it over at launch. You can raise questions directly.",
     },
     {
       title: "Built around your business",
-      body: "I start with what your business needs and what your customers look for. Those details guide the pages, layout and wording.",
+      body: "Voltion starts with what your business needs and what your customers look for. Those details guide the pages, layout and wording.",
     },
     {
       title: "Three rounds of changes",
-      body: "You get three rounds of changes before launch. Send your changes as one list each round, and I will update the design. I publish the site once you approve it.",
+      body: "You get three rounds of changes before launch. Send your changes as one list each round, and Voltion will update the design. Your site goes live once you approve it.",
     },
   ],
 };
@@ -108,23 +108,23 @@ export const about = {
 export const faq = [
   {
     q: "How much does a website cost?",
-    a: "A one-page site starts from A$500, and a site of up to five pages starts from A$900. I agree a fixed quote with you on the free call before I start work. You pay domain and hosting costs directly to the providers.",
+    a: "A one-page site starts from A$500, and a site of up to five pages starts from A$900. You agree a fixed quote on the free call before any work starts. You pay domain and hosting costs directly to the providers.",
   },
   {
     q: "How long does a project take?",
-    a: "I usually finish a first version within two to three weeks of our first call. Larger or more complex sites can take longer, and I confirm the timing once I understand the scope.",
+    a: "The first version is usually ready within two to three weeks of the first call. Larger or more complex sites can take longer, and Voltion confirms the timing once the scope is clear.",
   },
   {
     q: "What if I don't like the design?",
-    a: "Tell me what you want changed during our review call. I keep refining the design and publish it once you are happy.",
+    a: "You get three rounds of changes before launch. List what you want changed on the review call, and send later lists by message.",
   },
   {
     q: "Do I need to know what I want already?",
-    a: "A rough idea of your business and your goals is enough to start. I ask questions on the call and turn your answers into a design.",
+    a: "A rough idea of your business and your goals is enough to start. Voltion asks questions on the call and turns your answers into a design.",
   },
   {
     q: "What happens after launch?",
-    a: "I hand the website and its accounts to you. My fee is a one-off charge, and you pay domain and hosting costs directly to the providers.",
+    a: "You receive the website and its accounts. The Voltion fee is a one-off charge, and you pay domain and hosting costs directly to the providers.",
   },
 ];
 
@@ -148,7 +148,7 @@ export const clientWork = [
   {
     name: "Itek Itek",
     kind: "Halal roast duck restaurant, KL Gateway Mall, Kuala Lumpur",
-    body: "I built this website for a JAKIM-certified halal roast duck restaurant in English, Malay and Chinese. Customers can read the menu, order online, arrange corporate bento orders through WhatsApp and find opening hours and directions.",
+    body: "Voltion built this website for a JAKIM-certified halal roast duck restaurant in English, Malay and Chinese. Customers can read the menu, order online, arrange corporate bento orders through WhatsApp and find opening hours and directions.",
     tags: ["Restaurant", "3 languages", "Online ordering link", "WhatsApp orders"],
     feedback: "The Itek Itek team says the website is user friendly and interactive, and that it clearly tells the story of Itek Itek.",
     href: "https://www.itekitek.com",

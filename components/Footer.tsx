@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="display text-2xl">voltion<span className="text-amber">.</span></span>
-          <p className="mt-2 text-sm text-ink-soft">I design websites in {site.location}, NSW. You can contact me for a free quote.</p>
+          <p className="mt-2 text-sm text-ink-soft">Voltion designs websites in {site.location}, NSW. Get in touch for a free quote.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
           {nav.map((l) => (

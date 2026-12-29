@@ -87,7 +87,7 @@ export default function Projects() {
 
         <div className="mt-16 rounded-3xl border border-dashed border-line p-10 sm:p-16">
           <p className="text-lg text-ink-soft">
-            I will add more projects as I launch them. Get in touch if you would like to discuss a website for your business.
+            Voltion will add more projects as they launch. Get in touch if you would like to discuss a website for your business.
           </p>
           <Link href="/contact/" className="btn-amber mt-8 inline-flex">Get a free quote</Link>
         </div>
