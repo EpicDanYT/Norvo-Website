@@ -10,6 +10,7 @@ export const site = {
   phoneDisplay: "0484 776 050",
   phoneE164: "+61484776050",
   instagram: "https://www.instagram.com/voltionhq/",
+  whatsapp: "https://wa.me/61484776050?text=Hi%20Daniel%2C%20I%20would%20like%20to%20ask%20about%20a%20website.",
 
   // Optional: paste a Web3Forms access key (free, 2 min at web3forms.com)
   // to make the contact form send real emails. Leave "" and the form

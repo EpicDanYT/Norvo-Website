@@ -3,7 +3,6 @@ import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { site, nav } from "@/content/site";
 
 export default function Footer() {
-  const whatsapp = `https://wa.me/${site.phoneE164.replace("+", "")}?text=${encodeURIComponent("Hi Daniel, I would like to ask about a website.")}`;
   const icon = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-amber hover:border-amber";
 
   return (
@@ -13,7 +12,7 @@ export default function Footer() {
           <span className="display text-3xl">voltion<span className="text-amber">.</span></span>
           <p className="mt-3 max-w-xs text-sm text-ink-soft">Voltion designs websites for local businesses across Australia.</p>
           <div className="mt-5 flex gap-3">
-            <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Voltion on WhatsApp" className={icon}>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" aria-label="Message Voltion on WhatsApp" className={icon}>
               <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
             </a>
             <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Voltion on Instagram" className={icon}>

@@ -100,7 +100,11 @@ export default function ContactForm() {
         <button type="submit" disabled={status === "sending"} className="btn-amber disabled:opacity-60">
           {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        <p className="text-sm text-ink-soft">Or call {site.phoneDisplay}</p>
+        <p className="text-sm text-ink-soft">
+          Or <a href={`tel:${site.phoneE164}`} className="font-semibold text-amber hover:underline">call {site.phoneDisplay}</a>
+          {" · "}
+          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-amber hover:underline">message on WhatsApp</a>
+        </p>
       </div>
       {status === "error" && (
         <p className="text-sm text-white">
