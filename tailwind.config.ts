@@ -4,11 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink:    { DEFAULT: "#0C0D0F", soft: "#9A9DA6" },
-        paper:  { DEFAULT: "#0C0D0F" },
-        line:   "#26282D",
-        amber:  { DEFAULT: "#D9A24B", deep: "#B8842F" },
-        white:  "#F5F3EE",
+        ink:    { DEFAULT: "rgb(var(--base) / <alpha-value>)", soft: "var(--soft)" },
+        paper:  { DEFAULT: "rgb(var(--base) / <alpha-value>)" },
+        screen: "var(--screen)",
+        line:   "var(--line)",
+        amber:  { DEFAULT: "#BC984E", deep: "#A68440" }, // honey
+        accent: "var(--accent)",
+        night:  "#211F1D",
+        white:  "rgb(var(--fg) / <alpha-value>)", // the text colour of the current section
       },
       fontFamily: { sans: ["var(--font-fg)", "system-ui", "sans-serif"] },
       letterSpacing: { tightest: "-0.04em" },

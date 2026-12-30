@@ -1,15 +1,33 @@
 "use client";
 
-import { useState } from "react";
-import { site } from "@/content/site";
+import { useEffect, useRef, useState } from "react";
+import { site, packages, packageSlug, IDEA_KEY } from "@/content/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-white/5 px-4 py-3 text-white placeholder:text-ink-soft focus:border-amber focus:outline-none";
+  "w-full rounded-xl border border-[#7F7A6E] bg-[#FBF9F4] px-4 py-3 text-white placeholder:text-ink-soft focus:border-accent focus:outline-none";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Start with the package or sample site the visitor picked on another page.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const fill = (name: string, value?: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | null;
+      if (el && value && !el.value) el.value = value;
+    };
+    const slug = new URLSearchParams(window.location.search).get("package");
+    fill("package", packages.find((p) => packageSlug(p.name) === slug)?.name);
+    try {
+      const idea = JSON.parse(sessionStorage.getItem(IDEA_KEY) || "{}");
+      fill("business", idea.business);
+      fill("message", idea.message);
+    } catch { /* nothing saved */ }
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -18,7 +36,7 @@ export default function ContactForm() {
 
     // No form service configured yet — open the visitor's email app instead.
     if (!site.formAccessKey) {
-      const body = `Business: ${data.business || "-"}\nName: ${data.name || "-"}\nPhone: ${data.phone || "-"}\n\n${data.message || ""}`;
+      const body = `Business: ${data.business || "-"}\nName: ${data.name || "-"}\nPhone: ${data.phone || "-"}\nPackage: ${data.package || "Not sure yet"}\n\n${data.message || ""}`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
         `Website enquiry: ${data.business || data.name || "new"}`
       )}&body=${encodeURIComponent(body)}`;
@@ -38,7 +56,10 @@ export default function ContactForm() {
         }),
       });
       setStatus(res.ok ? "sent" : "error");
-      if (res.ok) form.reset();
+      if (res.ok) {
+        form.reset();
+        try { sessionStorage.removeItem(IDEA_KEY); } catch { /* storage is off */ }
+      }
     } catch {
       setStatus("error");
     }
@@ -56,7 +77,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink-soft">
@@ -78,10 +99,19 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="phone" className="mb-2 block text-sm font-medium text-ink-soft">
-            Phone <span className="text-white/55">(optional)</span>
+            Phone <span className="text-ink-soft">(optional)</span>
           </label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" className={field} />
         </div>
+      </div>
+      <div>
+        <label htmlFor="package" className="mb-2 block text-sm font-medium text-ink-soft">
+          Package
+        </label>
+        <select id="package" name="package" defaultValue="" className={`${field} [&>option]:text-black`}>
+          <option value="">Not sure yet</option>
+          {packages.map((p) => <option key={p.name} value={p.name}>{p.name} ({p.price.toLowerCase().replace("a$", "A$")})</option>)}
+        </select>
       </div>
       <div>
         <label htmlFor="message" className="mb-2 block text-sm font-medium text-ink-soft">

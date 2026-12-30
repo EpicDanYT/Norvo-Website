@@ -20,7 +20,7 @@ export default function Faq() {
             >
               <span className="text-xl font-semibold text-white sm:text-2xl">{item.q}</span>
               <span
-                className={`display shrink-0 text-2xl text-amber transition-transform ${
+                className={`display shrink-0 text-2xl text-accent transition-transform ${
                   isOpen ? "rotate-45" : ""
                 }`}
                 aria-hidden="true"

@@ -21,15 +21,17 @@ const description =
   "Voltion designs and builds websites for local businesses across Australia. Get in touch for a free quote.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.name}` },
   description,
-  openGraph: { title, description, type: "website", locale: "en_AU" },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
+  url: site.url,
+  image: `${site.url}/og.png`,
   description,
   email: site.email,
   areaServed: { "@type": "Country", name: "Australia" },
@@ -43,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-amber focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-amber focus:px-4 focus:py-2 focus:text-night"
         >
           Skip to content
         </a>

@@ -19,8 +19,8 @@ export const site = {
 
   url: "https://www.voltion.com.au",
 
-  headline: "Websites for local businesses in Australia",
-  subhead: "Voltion designs and builds websites that show customers what you offer and how to reach you. You can get on with running your business.",
+  headline: "Your customers are looking for you online",
+  subhead: "Voltion builds websites for local businesses in Australia. Show people your menu, prices and hours, and make it easy to call, book or order.",
 } as const;
 
 export const promises = [
@@ -79,8 +79,10 @@ export const nav = [
 ] as const;
 
 export const about = {
-  heading: "Websites for local businesses",
-  intro: "Hi, I'm Daniel. I came to Australia from Malaysia to study commerce, and I now work as a web designer in Sydney with a background in business analysis. I started Voltion after trying to book a table at a local restaurant and realising they had no website, no menu online and no easy way to reach them.\n\nThrough my work as a business analyst, I have also seen how quickly small businesses lose potential clients when their websites are outdated or confusing. Unclear messaging and poor presentation stop visitors from buying, even when the product or service is great. I built Voltion to give local businesses fast, modern websites that are set up for Google, explain what you offer and make it easy to book or enquire.",
+  heading: "Hi, I'm Daniel",
+  intro: "I came to Australia from Malaysia to study commerce, and I now work as a web designer in Sydney with a background in business analysis. I started Voltion after trying to book a table at a local restaurant and realising they had no website, no menu online and no easy way to reach them.",
+  belief: "Unclear messaging and poor presentation stop visitors from buying, even when the product or service is great.",
+  why: "Through my work as a business analyst, I have also seen how quickly small businesses lose potential clients when their websites are outdated or confusing. I built Voltion to give local businesses fast, modern websites that are set up for Google, explain what you offer and make it easy to book or enquire.",
   story: {
     figure: "44%",
     body: "Nearly half of Australian small businesses do not have a website, according to auDA research.",
@@ -149,13 +151,22 @@ export const advantages = [
 export const clientWork = [
   {
     name: "Itek Itek",
+    headline: "Itek Itek had no website. Now it has one in three languages.",
+    summary: "This halal roast duck restaurant in Kuala Lumpur started from nothing online. Voltion planned, designed and built its first website.",
+    points: [
+      "Customers read the menu in English, Malay or Chinese",
+      "An online ordering link on every screen size",
+      "Corporate bento orders arrive through WhatsApp",
+    ],
     kind: "Halal roast duck restaurant, KL Gateway Mall, Kuala Lumpur",
     body: "Voltion built this website for a JAKIM-certified halal roast duck restaurant in English, Malay and Chinese. Customers can read the menu, order online, arrange corporate bento orders through WhatsApp and find opening hours and directions.",
     tags: ["Restaurant", "3 languages", "Online ordering link", "WhatsApp orders"],
     feedback: "The Itek Itek team says the website is user friendly and interactive, and that it clearly tells the story of Itek Itek.",
     href: "https://www.itekitek.com",
-    desktop: "/work/itek-itek-desktop.png",
-    mobile: "/work/itek-itek-mobile.png",
+    desktop: "/work/itek-itek-desktop.webp",
+    mobile: "/work/itek-itek-mobile.webp",
+    full: "/work/itek-itek-full.webp",
+    glow: "#879681",
   },
 ];
 
@@ -166,8 +177,10 @@ export const work = [
     body: "This six-page demo helps a landscaping business collect quote requests. It includes a filterable project gallery, before-and-after sliders and a form that sends budget and timing details to the business.",
     tags: ["Trades", "6 pages", "Quote form", "Before/after gallery"],
     href: "https://brownview-demo.vercel.app",
-    desktop: "/work/brownview-desktop.png",
-    mobile: "/work/brownview-mobile.png",
+    desktop: "/work/brownview-desktop.webp",
+    mobile: "/work/brownview-mobile.webp",
+    full: "/work/brownview-full.webp",
+    glow: "#BC984E",
   },
   {
     name: "Ironbark Studio",
@@ -175,8 +188,10 @@ export const work = [
     body: "This five-page demo presents a small studio with capped classes, six-week training blocks and a two-week trial. It describes six class types and sends enquiries to the studio through Web3Forms.",
     tags: ["Boutique fitness", "5 pages", "Enquiry form", "Trial offer"],
     href: "https://ironbark-studio-demo.vercel.app",
-    desktop: "/work/ironbark-desktop.png",
-    mobile: "/work/ironbark-mobile.png",
+    desktop: "/work/ironbark-desktop.webp",
+    mobile: "/work/ironbark-mobile.webp",
+    full: "/work/ironbark-full.webp",
+    glow: "#C3C6BF",
   },
   {
     name: "Salon Mara",
@@ -184,7 +199,27 @@ export const work = [
     body: "This five-page demo suits a one-chair salon and includes a price list, photo gallery and booking enquiry form. The form sends each request to the salon through Web3Forms.",
     tags: ["Personal services", "5 pages", "Enquiry form", "Price list"],
     href: "https://salon-mara-demo.vercel.app",
-    desktop: "/work/salon-mara-desktop.png",
-    mobile: "/work/salon-mara-mobile.png",
+    desktop: "/work/salon-mara-desktop.webp",
+    mobile: "/work/salon-mara-mobile.webp",
+    full: "/work/salon-mara-full.webp",
+    glow: "#ECE6D9",
   },
 ];
+
+// The large paragraph on the home page that lights up as you scroll
+export const story = "I tried to book a table at a local restaurant. It had no website, no menu online and no easy way to reach it. So I started Voltion.";
+
+// Where the sample site tool leaves a visitor's choices for the contact form
+export const IDEA_KEY = "voltion-idea";
+
+// Choices for the "try a sample site" tool on the home page
+export const sampleTypes = [
+  { id: "cafe", name: "Café", sample: "Corner Café", line: "Good coffee, close to home", action: "See the menu", items: ["Breakfast", "Coffee", "Catering"] },
+  { id: "restaurant", name: "Restaurant", sample: "Family Kitchen", line: "Dinner is ready when you are", action: "Book a table", items: ["Menu", "Bookings", "Functions"] },
+  { id: "trades", name: "Trades", sample: "Smith Plumbing", line: "Fixed properly the first time", action: "Get a quote", items: ["Repairs", "Installs", "Our work"] },
+  { id: "salon", name: "Salon", sample: "Studio Hair", line: "Hair that suits your week", action: "Book now", items: ["Cuts", "Colour", "Prices"] },
+  { id: "fitness", name: "Fitness", sample: "Local Strength", line: "Train with people who know you", action: "Book a class", items: ["Timetable", "Classes", "Coaches"] },
+] as const;
+
+// "One page" becomes "one-page", for links such as /contact/?package=one-page
+export const packageSlug = (name: string) => name.toLowerCase().replace(/ /g, "-");

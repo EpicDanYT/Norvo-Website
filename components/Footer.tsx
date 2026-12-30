@@ -3,13 +3,13 @@ import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { site, nav } from "@/content/site";
 
 export default function Footer() {
-  const icon = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-amber hover:border-amber";
+  const icon = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-accent hover:border-accent";
 
   return (
-    <footer className="border-t border-line bg-white/[0.02]">
+    <footer className="on-night bg-paper">
       <div className="wrap grid gap-10 py-14 sm:grid-cols-[1.6fr_1fr_1.2fr]">
         <div>
-          <span className="display text-3xl">voltion<span className="text-amber">.</span></span>
+          <span className="display text-3xl">voltion<span className="text-accent">.</span></span>
           <p className="mt-3 max-w-xs text-sm text-ink-soft">Voltion designs websites for local businesses across Australia.</p>
           <div className="mt-5 flex gap-3">
             <a href={site.whatsapp} target="_blank" rel="noreferrer" aria-label="Message Voltion on WhatsApp" className={icon}>
@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold text-amber">Explore</h2>
+          <h2 className="text-sm font-semibold text-accent">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm text-ink-soft">
             {nav.map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>
@@ -31,7 +31,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-amber">Get in touch</h2>
+          <h2 className="text-sm font-semibold text-accent">Get in touch</h2>
           <ul className="mt-4 space-y-2 text-sm text-ink-soft">
             <li><a href={`tel:${site.phoneE164}`} className="font-semibold text-white hover:underline">{site.phoneDisplay}</a></li>
             <li><a href={`mailto:${site.email}`} className="break-all hover:text-white">{site.email}</a></li>

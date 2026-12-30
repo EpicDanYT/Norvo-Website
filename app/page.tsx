@@ -1,21 +1,38 @@
-import { Rise, Unmask, CountText } from "@/components/Motion";
+import { Unmask, CountText } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
-import { site, promises, work, advantages } from "@/content/site";
+import { promises, work, advantages, story } from "@/content/site";
+import Cta from "@/components/Cta";
 import Reveal from "@/components/Reveal";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import SampleSite from "@/components/SampleSite";
+import ScrollHero from "@/components/ScrollHero";
+import StoryWords from "@/components/StoryWords";
+import Thread from "@/components/Thread";
+import { pageMeta } from "@/lib/meta";
+
+export const metadata = pageMeta(
+  "/",
+  "Voltion: Websites for local businesses in Australia",
+  "Voltion designs and builds websites for local businesses across Australia, from A$500. Book a free 15 minute call and get a fixed quote."
+);
 
 export default function Home() {
   return (
     <main id="main">
-      {/* Hero */}
-      <section className="wrap pb-14 pt-10 sm:pb-20 sm:pt-16">
-        <h1 className="display max-w-4xl text-[12vw] sm:text-6xl lg:text-[5rem]"><Rise text={site.headline} /></h1>
-        <p className="lede mt-8 max-w-2xl">{site.subhead}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <Link href="/contact/" className="btn-amber">Get a free quote</Link>
-          <Link href="/services/" className="btn-ghost">See how it works</Link>
-        </div>
+      <ScrollHero />
+
+      <div className="relative">
+      <Thread />
+      <ProjectShowcase />
+
+      {/* Why Voltion exists */}
+      <section className="wrap py-16 sm:py-28">
+        <StoryWords text={story} className="display max-w-5xl text-4xl !leading-[1.08] sm:text-6xl lg:text-7xl" />
+        <Link href="/about/" className="mt-10 inline-flex items-center gap-4 text-lg font-semibold text-white underline decoration-amber decoration-2 underline-offset-8 hover:text-accent">
+          <Image src="/daniel.webp" alt="" width={800} height={800} className="h-14 w-14 rounded-full object-cover" />
+          Meet Daniel, who builds your site
+        </Link>
       </section>
 
       {/* Why bother with a website at all */}
@@ -33,8 +50,18 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* Try a sample site */}
+      <section id="try-it" className="on-tint scroll-mt-20 bg-[#C3C6BF] py-14 sm:py-24">
+        <div className="wrap">
+          <h2 className="display max-w-3xl text-4xl sm:text-6xl">No website yet? See what yours could look like</h2>
+          <p className="body-text mt-4 max-w-xl">Type your business name and choose a style. The sample changes as you go.</p>
+          <SampleSite />
+        </div>
+      </section>
+
+
       {/* Promises — NORVO, condensed */}
-      <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="wrap">
           <h2 className="display max-w-3xl text-4xl sm:text-5xl">What your website includes</h2>
           <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
@@ -42,7 +69,7 @@ export default function Home() {
               <Reveal key={p.title} delay={i * 80}>
                 <li>
                   <div className="flex items-baseline gap-3">
-                    <span className="display text-4xl text-amber transition-transform hover:-translate-y-0.5">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="display text-4xl text-accent transition-transform hover:-translate-y-0.5">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="text-2xl font-semibold text-white">{p.title}</h3>
                   </div>
                   <p className="mt-3 body-text">{p.body}</p>
@@ -50,22 +77,20 @@ export default function Home() {
               </Reveal>
             ))}
           </ul>
-          <Link href="/services/" className="mt-10 inline-block text-sm font-semibold text-amber hover:underline">
+          <Link href="/services/" className="mt-10 inline-block text-sm font-semibold text-accent hover:underline">
             See the full process →
           </Link>
         </div>
       </section>
-
-      <ProjectShowcase />
 
       {/* Recent work — browser-mockup showcase */}
       <section className="wrap pb-14 sm:pb-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="display max-w-xl text-4xl sm:text-6xl">Demo websites</h2>
-            <p className="mt-2 text-sm text-ink-soft">Voltion built these demos to show how a finished site can look and work. You can open each one and try it.</p>
+            <p className="mt-2 text-sm text-ink-soft">These businesses are made up, but the websites work. Open one and try it.</p>
           </div>
-          <Link href="/projects/" className="text-sm font-semibold text-amber hover:underline">
+          <Link href="/projects/" className="text-sm font-semibold text-accent hover:underline">
             See all projects →
           </Link>
         </div>
@@ -76,7 +101,7 @@ export default function Home() {
                 href={w.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group block overflow-hidden rounded-2xl border border-line bg-white/[0.02] transition-colors hover:border-amber/50"
+                className="group block overflow-hidden rounded-2xl border border-line bg-white/[0.02] transition-colors hover:border-accent/50"
               >
                 <div className="flex items-center gap-1.5 border-b border-line bg-white/[0.03] px-3 py-2.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -105,16 +130,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="wrap py-14 sm:py-20">
-        <Reveal className="flex flex-col items-start gap-8 rounded-3xl border border-line bg-white/[0.02] p-10 transition-colors hover:border-amber/50 sm:flex-row sm:items-center sm:justify-between sm:p-14">
-          <div>
-            <h2 className="display text-3xl sm:text-4xl">Talk to Voltion about your business</h2>
-            <p className="mt-3 max-w-md text-ink-soft">The first call takes about 15 minutes. It is free and you are under no obligation.</p>
-          </div>
-          <Link href="/contact/" className="btn-amber whitespace-nowrap">Get a free quote</Link>
-        </Reveal>
-      </section>
+      </div>
+
+      <Cta title="Tell Voltion what you do" body="The first call takes about 15 minutes. It is free and you are under no obligation." />
     </main>
   );
 }

@@ -1,75 +1,49 @@
-import { Rise } from "@/components/Motion";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { packages, promises, steps, site } from "@/content/site";
-import FlowChart from "@/components/FlowChart";
-import PackageCards from "@/components/PackageCards";
-import Reveal from "@/components/Reveal";
+import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
+import Included from "@/components/Included";
+import { Rise } from "@/components/Motion";
+import PackageStage from "@/components/PackageStage";
+import ProcessStage from "@/components/ProcessStage";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata = pageMeta(
+  "/services/",
+  "Website packages from A$500",
+  "One-page websites from A$500 and sites of up to five pages from A$900. See what is included, how the process works and how long it takes."
+);
 
 export default function Services() {
   return (
     <main id="main">
-      <section className="wrap py-12 sm:py-16">
-        <p className="eyebrow">Services</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl">
-          <Rise text="Website design service" />
-        </h1>
-      </section>
-
-      <section className="wrap pb-14 sm:pb-20">
-        <h2 className="display text-3xl sm:text-4xl">Packages</h2>
-        <PackageCards packages={packages} />
-      </section>
-
-      <section className="border-y border-line bg-white/[0.02] py-14 sm:py-20">
-        <div className="wrap">
-          <h2 className="display text-3xl sm:text-4xl">What's included</h2>
-          <ul className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            {promises.map((p, i) => (
-              <Reveal key={p.title} delay={i * 80}>
-                <li className="group rounded-2xl border border-transparent p-1 transition-colors hover:border-line">
-                  <div className="flex items-baseline gap-3">
-                    <span className="display text-4xl text-amber transition-transform group-hover:-translate-y-0.5">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="text-2xl font-semibold text-white">{p.title}</h3>
-                  </div>
-                  <p className="mt-3 body-text">{p.body}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
+      <section className="glow on-tint under-nav" style={{ "--g": "#BC984E" } as React.CSSProperties}>
+        <div className="wrap py-12 sm:pb-24 sm:pt-14">
+          <h1 className="display max-w-4xl text-5xl sm:text-7xl"><Rise text="One page, or up to five" /></h1>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-white">Choose a package to see what you get. You agree a fixed price on the free call.</p>
+          <PackageStage />
         </div>
       </section>
 
-      <section className="wrap py-14 sm:py-20">
-        <h2 className="display text-3xl sm:text-4xl">How it works</h2>
-        <p className="body-text mt-3 max-w-xl">The process has five steps. It starts with your enquiry and ends when you receive your site.</p>
-        <div className="mt-10">
-          <FlowChart steps={steps} />
-        </div>
+      <section className="wrap py-16 sm:py-24">
+        <h2 className="display max-w-3xl text-4xl sm:text-6xl">Every website includes</h2>
+        <Included />
       </section>
 
-      <section className="border-t border-line bg-white/[0.02] py-14 sm:py-20">
-        <div className="wrap">
-          <h2 className="display text-3xl sm:text-4xl">Common questions</h2>
-          <p className="body-text mt-3 max-w-xl">
-            These answers cover price, timing and ownership. You can ask anything else on the free call.
-          </p>
-          <div className="mt-10">
-            <Reveal>
-              <Faq />
-            </Reveal>
+      <section className="wrap py-16 sm:py-24">
+        <h2 className="display max-w-3xl text-4xl sm:text-6xl">From first message to launch</h2>
+        <ProcessStage />
+      </section>
+
+      <section className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <div className="lg:sticky lg:top-32">
+            <h2 className="display text-4xl sm:text-6xl">Common questions</h2>
+            <p className="body-text mt-5 max-w-sm">These answers cover price, timing and ownership. You can ask anything else on the free call.</p>
           </div>
         </div>
+        <Faq />
       </section>
 
-      <section className="wrap py-14 sm:py-20">
-        <div className="mt-2">
-          <Link href="/contact/" className="btn-amber">Get a free quote</Link>
-        </div>
-      </section>
+      <Cta title="Get your fixed price" body="The first call takes about 15 minutes. It is free and you are under no obligation." />
     </main>
   );
 }

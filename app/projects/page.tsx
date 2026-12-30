@@ -1,97 +1,47 @@
-import { Rise, Unmask } from "@/components/Motion";
-import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Cta from "@/components/Cta";
+import { Rise } from "@/components/Motion";
+import ProjectStage from "@/components/ProjectStage";
 import { clientWork, work } from "@/content/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata = pageMeta(
+  "/projects/",
+  "Website projects and demos",
+  "See the website Voltion built for Itek Itek, plus demo sites for a landscaper, a Pilates studio and a hair salon."
+);
 
-function Project({ w }: { w: (typeof work)[number] }) {
-  return (
-    <article className="border-t border-line py-14 first:border-t-0 sm:py-20">
-      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <div>
-          <h3 className="display text-4xl sm:text-5xl">
-            <a
-              href={w.href}
-              target="_blank"
-              rel="noreferrer"
-              className="underline decoration-amber decoration-2 underline-offset-8 hover:text-amber"
-            >
-              {w.name}
-            </a>
-          </h3>
-          <p className="mt-2 text-ink-soft">{w.kind}</p>
-          <p className="mt-6 max-w-md body-text">{w.body}</p>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {w.tags.map((t) => (
-              <li key={t} className="rounded-full bg-white/5 px-3.5 py-1.5 text-sm font-medium text-amber">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <a href={w.href} target="_blank" rel="noreferrer" className="btn-amber mt-8 inline-flex">
-            Visit the live site
-          </a>
-        </div>
-  
-        <div className="relative">
-          <div className="overflow-hidden rounded-2xl border border-line bg-white/[0.02]">
-            <Unmask><Image
-              src={w.desktop}
-              alt={`Desktop view of the ${w.name} website`}
-              width={1400}
-              height={924}
-              className="w-full"
-            /></Unmask>
-          </div>
-          {w.mobile && (
-            <div className="absolute -bottom-10 -left-8 hidden w-[26%] overflow-hidden rounded-xl border border-line bg-paper shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] sm:block">
-              <Image
-                src={w.mobile}
-                alt={`Mobile view of the ${w.name} website`}
-                width={520}
-                height={988}
-                className="w-full"
-              />
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
+const all = [...clientWork, ...work];
 
 export default function Projects() {
   return (
     <main id="main">
-      <section className="wrap py-12 sm:py-16">
-        <p className="eyebrow">Projects</p>
-        <h1 className="display mt-4 max-w-3xl text-4xl sm:text-6xl"><Rise text="Client work" /></h1>
-      </section>
-
-      <section className="wrap pb-20 sm:pb-28">
-        {clientWork.map((w) => (
-          <Project key={w.name} w={w} />
-        ))}
-      </section>
-
-      <section className="wrap pb-12">
-        <h2 className="display max-w-3xl text-3xl sm:text-5xl">Demo websites</h2>
-      </section>
-
-      <section className="wrap pb-20 sm:pb-28">
-        {work.map((w) => (
-          <Project key={w.name} w={w} />
-        ))}
-
-        <div className="mt-16 rounded-3xl border border-dashed border-line p-10 sm:p-16">
-          <p className="text-lg text-ink-soft">
-            Voltion will add more projects as they launch. Get in touch if you would like to discuss a website for your business.
-          </p>
-          <Link href="/contact/" className="btn-amber mt-8 inline-flex">Get a free quote</Link>
+      <section className="under-nav relative isolate overflow-hidden">
+        <div className="wall absolute -inset-x-4 bottom-0 top-[56%] -z-10 lg:-right-[8%] lg:left-[49%] lg:top-0" aria-hidden="true">
+          <div className="wall-tilt grid grid-cols-4 gap-3 sm:gap-5">
+            {all.map((w) => (
+              <div key={w.name} className="wall-col">
+                {[0, 1].map((n) => <Image key={n} src={w.full} alt="" width={900} height={2560} loading="eager" className="mb-3 w-full rounded-lg sm:mb-5 sm:rounded-xl" />)}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="wrap flex min-h-[88vh] flex-col pt-14 lg:min-h-[calc(100vh-5rem)] lg:justify-center lg:pt-0">
+          <h1 className="display max-w-xl text-6xl sm:text-8xl"><Rise text="Websites you can open and try" /></h1>
+          <p className="mt-7 max-w-sm text-xl leading-relaxed text-white">One live client website and three working demos. Keep scrolling to move through each one.</p>
         </div>
       </section>
+
+      <h2 className="sr-only">Client work</h2>
+      {clientWork.map((w) => <ProjectStage key={w.name} w={w} badge="Live client site" />)}
+
+      <section className="wrap py-20 text-center sm:py-28">
+        <h2 className="display text-5xl sm:text-7xl">Demo websites</h2>
+        <p className="body-text mx-auto mt-5 max-w-lg">These businesses are made up, but the websites work. They show what yours could do.</p>
+      </section>
+      {work.map((w, i) => <ProjectStage key={w.name} w={w} badge="Demo site" flip={i % 2 === 0} />)}
+
+      <Cta title="Your website could be next" body="Voltion will add more projects as they launch. Tell us about yours on a free 15 minute call." />
     </main>
   );
 }

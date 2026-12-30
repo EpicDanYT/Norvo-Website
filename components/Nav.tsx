@@ -1,18 +1,34 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site, nav } from "@/content/site";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
   const pathname = usePathname();
 
+  // See-through at the top of a page and over the pinned home hero, dark once content passes underneath.
+  useEffect(() => {
+    const update = () => {
+      const hero = document.querySelector<HTMLElement>(".hero-track");
+      const pinned = hero && window.matchMedia("(min-width: 1024px) and (min-height: 600px)").matches;
+      setSolid(scrollY > Math.max(16, pinned ? hero.offsetHeight - innerHeight : 0));
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => { removeEventListener("scroll", update); removeEventListener("resize", update); };
+  }, [pathname]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
-      <div className="wrap flex h-16 items-center justify-between sm:h-20">
+    <header className="sticky top-0 z-40">
+      <div className={`mx-auto max-w-[1240px] px-1.5 pt-1.5 sm:px-4 sm:pt-2`}>
+      <div className={`transition-[background-color,box-shadow] duration-300 ${open ? "rounded-3xl" : "rounded-full"} ${solid || open ? "bg-paper shadow-[0_10px_30px_-12px_rgba(33,31,29,0.45)]" : ""}`}>
+      <div className="flex h-[3.25rem] items-center justify-between px-[1.125rem] sm:h-16 sm:px-6">
         <Link href="/" className="display text-2xl" onClick={() => setOpen(false)}>
-          voltion<span className="text-amber">.</span>
+          voltion<span className="text-accent">.</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -22,7 +38,7 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`text-sm font-medium transition-colors ${active ? "text-amber" : "text-ink-soft hover:text-white"}`}
+                className={`text-sm font-medium transition-colors ${active ? "text-night underline decoration-2 underline-offset-8" : "text-night hover:underline hover:underline-offset-8"}`}
               >
                 {l.label}
               </Link>
@@ -48,7 +64,7 @@ export default function Nav() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line md:hidden">
-          <div className="wrap flex flex-col py-2">
+          <div className="flex flex-col px-[1.125rem] py-2">
             {nav.map((l) => (
               <Link
                 key={l.href}
@@ -65,6 +81,8 @@ export default function Nav() {
           </div>
         </nav>
       )}
+      </div>
+      </div>
     </header>
   );
 }

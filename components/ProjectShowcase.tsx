@@ -1,49 +1,44 @@
-import { Unmask } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
+import { FaCheck } from "react-icons/fa6";
 import { clientWork } from "@/content/site";
+import Browser from "@/components/Browser";
+import { Unmask } from "@/components/Motion";
 
+// The real client project. Honey sets off the green of the client's own site.
 export default function ProjectShowcase() {
-  const client = clientWork[0];
-
+  const c = clientWork[0];
   return (
-    <>
-    <section className="wrap py-14 sm:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 className="display text-4xl sm:text-6xl">Client work</h2>
-        <Link
-          href="/projects/"
-          className="text-sm font-semibold text-amber underline decoration-2 underline-offset-4"
-        >
-          See all projects →
-        </Link>
-      </div>
-
-      <a
-        href={client.href}
-        target="_blank"
-        rel="noreferrer"
-        className="mx-auto mt-10 block max-w-3xl overflow-hidden rounded-xl border border-line bg-white/[0.02] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] transition-colors hover:border-amber/50"
-      >
-        <Unmask><Image src={client.desktop} alt={`Desktop view of the ${client.name} website`} width={1400} height={924} className="w-full" /></Unmask>
-      </a>
-
-      <div className="mx-auto mt-6 max-w-3xl">
-        <h3 className="text-2xl font-semibold text-white">{client.name}</h3>
-        <p className="mt-1 text-sm text-ink-soft">{client.kind}</p>
-        <a href={client.href} target="_blank" rel="noreferrer" className="btn-ghost mt-5 inline-flex">
-          Visit the live site
-        </a>
+    <section className="py-14 sm:py-20" id="client-work">
+      <div className="mx-auto w-full max-w-[1320px] px-3 sm:px-6">
+        <div className="grid gap-10 overflow-hidden glow-panel on-tint rounded-[2rem] p-6 sm:p-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:p-16" style={{ "--g": "#BC984E" } as React.CSSProperties}>
+          <div>
+            <h2 className="display text-4xl sm:text-6xl">{c.headline}</h2>
+            <p className="mt-6 max-w-lg text-xl leading-relaxed text-white">{c.summary}</p>
+            <ul className="mt-7 space-y-3 text-lg text-white">
+              {c.points.map((p) => (
+                <li key={p} className="flex gap-3"><FaCheck aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-accent" />{p}</li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={c.href} target="_blank" rel="noreferrer" className="btn-amber">Visit the live site</a>
+              <Link href="/projects/" className="btn border border-white/50 text-white hover:border-white">See all projects</Link>
+            </div>
+          </div>
+          <div className="relative pb-10">
+            <Browser url={c.href.replace(/https:\/\/(www\.)?/, "").replace(/\/$/, "")} badge="Live client site">
+              <Unmask><Image src={c.desktop} alt={`Desktop view of the ${c.name} website`} width={1400} height={924} className="w-full" /></Unmask>
+            </Browser>
+            <div className="absolute bottom-0 right-3 w-[22%] overflow-hidden rounded-xl sm:-right-4 shadow-[0_20px_40px_-10px_rgba(33,31,29,0.5)] ring-4 ring-screen">
+              <Image src={c.mobile} alt={`Phone view of the ${c.name} website`} width={520} height={988} className="w-full" />
+            </div>
+          </div>
+        </div>
+        <figure className="mx-auto mt-10 max-w-3xl px-3 text-center">
+          <p className="text-2xl leading-snug text-white">{c.feedback}</p>
+          <figcaption className="mt-3 text-ink-soft">Feedback from {c.name}, Kuala Lumpur</figcaption>
+        </figure>
       </div>
     </section>
-
-    <section className="wrap pb-14 sm:pb-20">
-      <h2 className="display text-4xl sm:text-6xl">Testimonials</h2>
-      <figure className="mt-8 max-w-3xl rounded-2xl border border-line p-6 sm:p-8">
-        <p className="text-xl text-white">{client.feedback}</p>
-        <figcaption className="mt-4 text-sm font-semibold text-amber">{client.name}, Kuala Lumpur</figcaption>
-      </figure>
-    </section>
-    </>
   );
 }

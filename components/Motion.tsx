@@ -32,33 +32,13 @@ export function Rise({ text }: { text: string }) {
   );
 }
 
-// Screenshot opens from a mask, zooms out, then drifts slightly with scroll.
+// Screenshot opens from a mask and zooms out until the whole picture shows.
 export function Unmask({ children }: { children: React.ReactNode }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.2);
-  const inner = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (still()) return;
-    let frame = 0;
-    const move = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const el = ref.current, child = inner.current;
-        if (!el || !child) return;
-        const r = el.getBoundingClientRect();
-        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-        child.style.translate = `0 ${p * -10}px`;
-      });
-    };
-    move();
-    addEventListener("scroll", move, { passive: true });
-    return () => { removeEventListener("scroll", move); cancelAnimationFrame(frame); };
-  }, [ref]);
   return (
     <div ref={ref} className="overflow-hidden">
       <div style={{ clipPath: seen ? "inset(0 0 0 0)" : "inset(18% 10% 18% 10%)", transition: `clip-path 1.2s ${EASE}` }}>
-        <div ref={inner}>
-          <div style={{ scale: seen ? "1.04" : "1.18", transition: `scale 1.8s ${EASE}` }}>{children}</div>
-        </div>
+        <div style={{ scale: seen ? "1" : "1.18", transition: `scale 1.8s ${EASE}` }}>{children}</div>
       </div>
     </div>
   );
@@ -81,7 +61,7 @@ function Count({ to }: { to: number }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [seen, to]);
-  return <span ref={ref} className="tabular-nums font-semibold text-amber">{n}%</span>;
+  return <span ref={ref} className="tabular-nums font-semibold text-accent">{n}%</span>;
 }
 
 export function CountText({ text }: { text: string }) {

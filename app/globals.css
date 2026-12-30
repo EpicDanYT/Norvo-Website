@@ -3,10 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  /* Palette: honey #BC984E, sage #879681, soft grey #C3C6BF, cream #ECE6D9, teal #23645C, charcoal #33312E.
+     A section picks its colours with one of these classes; everything inside follows. */
+  :root { --base: 236 230 217; --fg: 51 49 46; --soft: #5A564F; --line: #CFC7B5; --screen: #33312E; --accent: #23645C; --btn: #23645C; --btn-hover: #1A4C46; --btn-text: #F6F2E9; }
+  .on-tint { --fg: 33 31 29; --soft: #211F1D; --line: rgb(33 31 29 / .25); --accent: #211F1D; color: rgb(var(--fg)); }
+  .on-dark, .on-night { --base: 35 100 92; --fg: 246 242 233; --soft: #DCE2DB; --line: rgb(246 242 233 / .2); --accent: #F2D795; --btn: #BC984E; --btn-hover: #D0AE66; --btn-text: #211F1D; color: rgb(var(--fg)); }
+  .on-night { --base: 51 49 46; --soft: #C3C6BF; }
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body { @apply bg-paper text-white font-sans; }
-  ::selection { background: #D9A24B; color: #0C0D0F; }
-  :focus-visible { outline: 3px solid #D9A24B; outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: #BC984E; color: #211F1D; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 }
 
@@ -16,11 +22,92 @@
   .wrap { @apply mx-auto w-full max-w-[1180px] px-6 sm:px-10; }
   .display { @apply font-sans font-semibold tracking-tightest leading-[0.95] text-white; }
   .btn { @apply inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-semibold transition-colors; }
-  .btn-amber { @apply btn bg-amber text-ink hover:bg-amber-deep; }
-  .btn-ghost { @apply btn border border-line text-white hover:border-amber hover:text-amber; }
-  .eyebrow { @apply text-base font-semibold text-amber; }
+  .btn-amber { @apply btn; background: var(--btn); color: var(--btn-text); }
+  .btn-amber:hover { background: var(--btn-hover); }
+  .btn-ghost { @apply btn border border-line text-white hover:border-accent hover:text-accent; }
+  .eyebrow { @apply text-base font-semibold text-accent; }
   .lede { @apply text-2xl leading-relaxed text-ink-soft sm:text-3xl; }
   .body-text { @apply text-xl leading-relaxed text-ink-soft; }
 }
 
 @keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
+
+
+/* Hero. --b runs 0 to 1 once on load (the site builds itself). --s runs 0 to 3 with the scroll. */
+@property --b { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes hero-build { from { --b: 0; } to { --b: 1; } }
+.hero-track {
+  --b: 1;
+  --s: 0;
+  --colour: clamp(0, (var(--b) - .05) / .3, 1);
+  --real: clamp(0, (var(--b) - .4) / .3, 1);
+  --live: clamp(0, (var(--b) - .74) / .26, 1);
+  animation: hero-build 3.4s .5s linear backwards;
+}
+.hero-pin { position: relative; isolation: isolate; }
+/* Flat palette colour for a hero, project screen or panel, set with --g. */
+.glow, .glow-panel { background: var(--g); }
+.under-nav { margin-top: -4rem; padding-top: 4rem; }
+@media (min-width: 640px) { .under-nav { margin-top: -5rem; padding-top: 5rem; } }
+.cta-glow { background: #23645C; }
+
+.hero-flood { position: absolute; inset: 0; clip-path: circle(calc(var(--l) * 150%) at 68% 50%); }
+.hero-colour { clip-path: inset(0 calc((1 - var(--colour)) * 100%) 0 0); }
+.hero-shot { clip-path: inset(0 0 calc((1 - var(--l, 1)) * 100%) 0); }
+/* The scan line shows only while a screenshot is being revealed. */
+.hero-scan { position: absolute; left: 0; right: 0; height: 3px; top: calc(var(--l) * 100%); background: #BC984E; box-shadow: 0 0 18px 2px rgba(188,152,78,.8); opacity: calc(var(--l) * (1 - var(--l)) * 12); }
+.hero-phone { opacity: var(--live); transform: translateY(calc((1 - var(--live)) * 60px)); }
+.hero-live { opacity: var(--live); }
+/* Phones and tablets: the browser pins in the middle of the screen while the sites change. */
+.hero-side { position: sticky; top: calc(50vh - 11rem); }
+.hero-run::after { content: ""; display: block; height: 170vh; }
+@media (min-width: 640px) { .hero-side { top: 7rem; } }
+@media (min-width: 1024px) {
+  .hero-side { position: static; }
+  .hero-run::after { display: none; }
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  .hero-track { height: 330vh; }
+  .hero-pin { position: sticky; top: 5rem; min-height: calc(100vh - 5rem); display: flex; align-items: center; }
+  /* Shrink the picture on short screens so everything fits while pinned. */
+  .hero-side { width: 100%; max-width: calc((100vh - 5rem - 190px) * 1.515); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-track { height: auto; }
+  .hero-run::after { display: none; }
+  .hero-side { position: static; }
+}
+
+.sample-in { animation: sample-in .5s cubic-bezier(.16,1,.3,1) both; }
+@keyframes sample-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+/* Projects: a full screen per site. --p runs 0 to 1 and scrolls the website inside the frame. */
+.stage { --p: 0; }
+.stage-shot { top: calc(var(--p) * 100%); transform: translateY(calc(var(--p) * -100%)); max-width: none; }
+.stage-thumb { position: absolute; right: 4px; top: calc(1% + var(--p) * 80%); width: 5px; height: 18%; border-radius: 9px; background: rgba(12,13,15,.45); box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .stage { height: 190vh; }
+  .stage-pin { position: sticky; top: 0; height: 100vh; padding-top: 4rem; display: flex; align-items: center; }
+  .stage-frame { width: 100%; max-width: calc((100vh - 15rem) * 1.515); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .stage { height: auto; } .stage-pin { position: relative; } }
+
+/* Projects opening: a leaning wall of websites that drifts slowly. */
+.wall { overflow: hidden; perspective: 1400px; }
+.wall::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(to bottom, rgb(var(--base)), transparent 30%, transparent 70%, rgb(var(--base))); }
+@media (min-width: 1024px) { .wall::after { background: linear-gradient(to right, rgb(var(--base)) 3%, transparent 34%), linear-gradient(to bottom, rgb(var(--base)) 9%, transparent 28%, transparent 72%, rgb(var(--base))); } }
+.wall-tilt { transform: rotateX(18deg) rotateY(-14deg) rotateZ(7deg) translateY(-12%) scale(1.15); transform-origin: 60% 0; }
+.wall-col { animation: wall 60s ease-in-out infinite alternate; }
+.wall-col:nth-child(even) { animation-direction: alternate-reverse; }
+@keyframes wall { from { transform: translateY(0); } to { transform: translateY(-42%); } }
+
+/* About: the street of shops */
+.shop-wall { fill: #6B5A36; } .shop-roof { fill: #BC984E; } .shop-light { fill: #FFE9B0; }
+.shop path { transition: fill .5s; transition-delay: inherit; }
+.shop[data-dark="true"] .shop-wall { fill: #3D3A36; }
+.shop[data-dark="true"] .shop-roof { fill: #57534C; }
+.shop[data-dark="true"] .shop-light { fill: #2A2826; }
+
+.call-ring { animation: ring 1.8s ease-out infinite; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgba(188,152,78,.6); } to { box-shadow: 0 0 0 28px rgba(188,152,78,0); } }
+.chat-in { animation: sample-in .6s cubic-bezier(.16,1,.3,1) both; }
