@@ -12,7 +12,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Start with the package or sample site the visitor picked on another page.
+  // Start with the package or business name the visitor chose on another page. The message stays blank.
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
@@ -25,7 +25,6 @@ export default function ContactForm() {
     try {
       const idea = JSON.parse(sessionStorage.getItem(IDEA_KEY) || "{}");
       fill("business", idea.business);
-      fill("message", idea.message);
     } catch { /* nothing saved */ }
   }, []);
 

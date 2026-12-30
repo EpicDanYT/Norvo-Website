@@ -79,8 +79,13 @@ export const nav = [
 ] as const;
 
 export const about = {
-  heading: "Hi, I'm Daniel",
-  intro: "I came to Australia from Malaysia to study commerce, and I now work as a web designer in Sydney with a background in business analysis. I started Voltion after trying to book a table at a local restaurant and realising they had no website, no menu online and no easy way to reach them.",
+  heading: "Hi, I'm Daniel\u00a0Ooi",
+  intro: [
+    "I run Voltion in Sydney. I design and build websites for local businesses, so customers can find you, see what you offer and get in touch.",
+    "I came to Australia from Malaysia to study commerce, and I have a background in business analysis. That is why I start with how your business works and what your customers need, then design the website around it.",
+    "The idea for Voltion came when I tried to book a table at a local restaurant. It had no website, no menu online and no easy way to reach it. I started Voltion so local businesses don't lose customers that way.",
+    "When you work with me, I take your call, build your website and hand it over to you at launch.",
+  ],
   belief: "Unclear messaging and poor presentation stop visitors from buying, even when the product or service is great.",
   why: "Through my work as a business analyst, I have also seen how quickly small businesses lose potential clients when their websites are outdated or confusing. I built Voltion to give local businesses fast, modern websites that are set up for Google, explain what you offer and make it easy to book or enquire.",
   story: {
@@ -206,19 +211,34 @@ export const work = [
   },
 ];
 
-// The large paragraph on the home page that lights up as you scroll
-export const story = "I tried to book a table at a local restaurant. It had no website, no menu online and no easy way to reach it. So I started Voltion.";
+// Home page: what customers ask, and how a website answers. The phone pictures are in components/Questions.tsx.
+export const questions = [
+  { ask: "Are you open on Sunday?", answer: "Your hours are easy to find, so customers don't have to call to check." },
+  { ask: "What's on the menu, and how much is it?", answer: "Customers can see what you offer and what it costs before they visit." },
+  { ask: "Where are you?", answer: "Your address and a map are one tap away from directions." },
+] as const;
 
-// Where the sample site tool leaves a visitor's choices for the contact form
+// Where the sample site tool leaves a visitor's business name for the contact form
 export const IDEA_KEY = "voltion-idea";
 
 // Choices for the "try a sample site" tool on the home page
 export const sampleTypes = [
   { id: "cafe", name: "Café", sample: "Corner Café", line: "Good coffee, close to home", action: "See the menu", items: ["Breakfast", "Coffee", "Catering"] },
   { id: "restaurant", name: "Restaurant", sample: "Family Kitchen", line: "Dinner is ready when you are", action: "Book a table", items: ["Menu", "Bookings", "Functions"] },
+  { id: "bakery", name: "Bakery", sample: "Morning Bakehouse", line: "Baked fresh every morning", action: "Order a cake", items: ["Bread", "Pastries", "Cakes"] },
   { id: "trades", name: "Trades", sample: "Smith Plumbing", line: "Fixed properly the first time", action: "Get a quote", items: ["Repairs", "Installs", "Our work"] },
-  { id: "salon", name: "Salon", sample: "Studio Hair", line: "Hair that suits your week", action: "Book now", items: ["Cuts", "Colour", "Prices"] },
+  { id: "garden", name: "Landscaping", sample: "Greenside Gardens", line: "A garden you will want to use", action: "Get a quote", items: ["Design", "Paving", "Planting"] },
+  { id: "cleaning", name: "Cleaning", sample: "Bright Cleaning", line: "Come home to a clean house", action: "Book a clean", items: ["Homes", "Offices", "End of lease"] },
+  { id: "mechanic", name: "Mechanic", sample: "Station Road Motors", line: "Your car, back on the road", action: "Book a service", items: ["Servicing", "Brakes", "Tyres"] },
+  { id: "salon", name: "Hair salon", sample: "Studio Hair", line: "Hair that suits your week", action: "Book now", items: ["Cuts", "Colour", "Prices"] },
+  { id: "beauty", name: "Beauty and spa", sample: "Stillwater Spa", line: "An hour just for you", action: "Book a visit", items: ["Facials", "Massage", "Gift cards"] },
   { id: "fitness", name: "Fitness", sample: "Local Strength", line: "Train with people who know you", action: "Book a class", items: ["Timetable", "Classes", "Coaches"] },
+  { id: "clinic", name: "Health clinic", sample: "Parkside Health", line: "Care close to where you live", action: "Book a visit", items: ["Services", "Our team", "Fees"] },
+  { id: "pets", name: "Pet care", sample: "Happy Paws", line: "Your pet is in good hands", action: "Book a groom", items: ["Grooming", "Daycare", "Walks"] },
+  { id: "shop", name: "Shop", sample: "Little Street Store", line: "Gifts you will want to keep", action: "Shop now", items: ["New in", "Homewares", "Gifts"] },
+  { id: "tutor", name: "Tutoring", sample: "Bright Minds", line: "Lessons that make sense", action: "Book a lesson", items: ["Maths", "English", "Exam help"] },
+  { id: "photo", name: "Photography", sample: "Golden Hour Photos", line: "Photos that feel like you", action: "See the photos", items: ["Weddings", "Families", "Prices"] },
+  { id: "accounts", name: "Accounting", sample: "Clear Books", line: "Tax time without the stress", action: "Book a call", items: ["Tax returns", "Bookkeeping", "Advice"] },
 ] as const;
 
 // "One page" becomes "one-page", for links such as /contact/?package=one-page

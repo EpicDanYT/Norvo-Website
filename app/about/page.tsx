@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
   "/about/",
-  "About Daniel, web designer in Sydney",
+  "About Daniel Ooi, web designer in Sydney",
   "Meet Daniel Ooi, the web designer behind Voltion. The same person takes your call, builds your site and hands it over at launch."
 );
 
@@ -20,16 +20,18 @@ export default function About() {
       <section className="glow on-tint under-nav" style={{ "--g": "#879681" } as React.CSSProperties}>
         <div className="wrap grid items-center gap-12 py-14 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-10">
           <div>
-            <h1 className="display text-[15vw] sm:text-8xl xl:text-9xl"><Rise text={about.heading} /></h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-white">{about.intro}</p>
+            <h1 className="display text-[15vw] sm:text-8xl"><Rise text={about.heading} /></h1>
+            <div className="mt-8 max-w-xl space-y-4 text-lg leading-relaxed text-white">
+              {about.intro.map((p, i) => <p key={p} className={i === 0 ? "text-xl font-semibold leading-snug sm:text-2xl" : ""}>{p}</p>)}
+            </div>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact/" className="btn-amber">Get a free quote</Link>
               <Link href="/projects/" className="btn border border-white/40 text-white hover:border-white">See the work</Link>
             </div>
           </div>
           <figure className="mx-auto w-full max-w-md lg:max-w-none">
-            <Image src="/daniel.webp" alt="Daniel, founder of Voltion" width={800} height={800} priority className="aspect-[4/5] max-h-[70vh] w-full rounded-[2rem] object-cover shadow-[0_50px_90px_-30px_rgba(33,31,29,0.5)]" />
-            <figcaption className="mt-4 text-lg font-semibold text-white">Daniel Ooi <span className="font-normal text-white">founded Voltion in Sydney</span></figcaption>
+            <Image src="/daniel.webp" alt="Daniel Ooi, founder of Voltion" width={800} height={800} priority className="aspect-[4/5] max-h-[70vh] w-full rounded-[2rem] object-cover shadow-[0_50px_90px_-30px_rgba(33,31,29,0.5)]" />
+            <figcaption className="mt-4 text-lg font-semibold text-white">Daniel Ooi, <span className="font-normal">founder of Voltion</span></figcaption>
           </figure>
         </div>
       </section>

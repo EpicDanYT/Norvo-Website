@@ -1,13 +1,13 @@
 import { Unmask, CountText } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
-import { promises, work, advantages, story } from "@/content/site";
+import { promises, work, advantages } from "@/content/site";
 import Cta from "@/components/Cta";
 import Reveal from "@/components/Reveal";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import SampleSite from "@/components/SampleSite";
 import ScrollHero from "@/components/ScrollHero";
-import StoryWords from "@/components/StoryWords";
+import Questions from "@/components/Questions";
 import Thread from "@/components/Thread";
 import { pageMeta } from "@/lib/meta";
 
@@ -26,12 +26,14 @@ export default function Home() {
       <Thread />
       <ProjectShowcase />
 
-      {/* Why Voltion exists */}
+      {/* What customers ask, and how a website answers */}
       <section className="wrap py-16 sm:py-28">
-        <StoryWords text={story} className="display max-w-5xl text-4xl !leading-[1.08] sm:text-6xl lg:text-7xl" />
-        <Link href="/about/" className="mt-10 inline-flex items-center gap-4 text-lg font-semibold text-white underline decoration-amber decoration-2 underline-offset-8 hover:text-accent">
+        <h2 className="display max-w-3xl text-4xl sm:text-6xl">What customers want to know before they visit</h2>
+        <p className="body-text mt-4 max-w-2xl">If they can't find the answer online, they may choose somewhere else. Tap a question to see how a website answers it.</p>
+        <Questions />
+        <Link href="/about/" className="mt-12 inline-flex items-center gap-4 text-lg font-semibold text-white underline decoration-amber decoration-2 underline-offset-8 hover:text-accent">
           <Image src="/daniel.webp" alt="" width={800} height={800} className="h-14 w-14 rounded-full object-cover" />
-          Meet Daniel, who builds your site
+          Meet Daniel Ooi, who builds your site
         </Link>
       </section>
 
@@ -53,8 +55,8 @@ export default function Home() {
       {/* Try a sample site */}
       <section id="try-it" className="on-tint scroll-mt-20 bg-[#C3C6BF] py-14 sm:py-24">
         <div className="wrap">
-          <h2 className="display max-w-3xl text-4xl sm:text-6xl">No website yet? See what yours could look like</h2>
-          <p className="body-text mt-4 max-w-xl">Type your business name and choose a style. The sample changes as you go.</p>
+          <h2 className="display max-w-3xl text-4xl sm:text-6xl">See your business as a website</h2>
+          <p className="body-text mt-4 max-w-2xl">Type your name, then choose your business, a colour and a look. The sample changes as you go.</p>
           <SampleSite />
         </div>
       </section>
