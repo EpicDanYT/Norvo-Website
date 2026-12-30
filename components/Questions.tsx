@@ -41,12 +41,12 @@ const screens = [
 export default function Questions() {
   const [pick, setPick] = useState(0);
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16">
+    <div className="mt-7 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16">
       <ul className="border-t border-line">
         {questions.map((q, i) => (
           <li key={q.ask} className="border-b border-line">
-            <button type="button" aria-pressed={i === pick} onClick={() => setPick(i)} className="group block w-full py-4 text-left sm:py-6">
-              <span className={`display block text-2xl transition-[transform,color] duration-500 sm:text-4xl lg:text-5xl ${i === pick ? "translate-x-2 !text-accent" : "group-hover:translate-x-1"}`}>{q.ask}</span>
+            <button type="button" aria-pressed={i === pick} onClick={() => setPick(i)} className="group block w-full py-4 text-left sm:py-5">
+              <span className={`display block text-2xl transition-[transform,color] duration-500 sm:text-4xl ${i === pick ? "translate-x-2 !text-accent" : "group-hover:translate-x-1"}`}>{q.ask}</span>
               <span className={`grid transition-[grid-template-rows] duration-500 ${i === pick ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                 <span className="overflow-hidden"><span className="block max-w-lg translate-x-2 pr-3 pt-3 text-lg leading-relaxed text-ink-soft">{q.answer}</span></span>
               </span>

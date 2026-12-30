@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { site, clientWork, work } from "@/content/site";
+import { packages, site, clientWork, work } from "@/content/site";
 import { Blocks, WIRE, COLOUR } from "@/components/Blocks";
 import { Rise } from "@/components/Motion";
 
@@ -90,6 +90,7 @@ export default function ScrollHero() {
               <Link href="/contact/" className="btn-amber">Get a free quote</Link>
               <a href="#try-it" className="btn border border-white/40 text-white hover:border-white">Try a sample site</a>
             </div>
+            <a href="#prices" className="mt-6 inline-block text-lg font-semibold text-white underline decoration-2 underline-offset-8">Websites {packages[0].price.replace("From", "from")}. See prices</a>
           </div>
 
           <div ref={run} className="hero-run">

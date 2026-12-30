@@ -137,20 +137,8 @@ export const faq = [
   },
 ];
 
-export const advantages = [
-  {
-    title: "Credibility",
-    body: "auDA found that 56% of Australian small businesses have a website, up from 49% a year earlier. A website helps you present your services alongside competitors who already have one.",
-  },
-  {
-    title: "Trust",
-    body: "Customers often look up a business before they get in touch. Your site can answer common questions about services, hours and location.",
-  },
-  {
-    title: "Visibility",
-    body: "A well-built website gives Google clear information about your business. Search rankings still depend on competition and other factors.",
-  },
-];
+// Sits under the customer questions on the home page
+export const whyWebsite = "auDA found that 56% of Australian small businesses have a website, up from 49% a year earlier. A website of your own answers these questions and gives Google clear information about your business.";
 
 // Real client websites (shown above the demos on the Projects page)
 export const clientWork = [

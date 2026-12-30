@@ -1,13 +1,14 @@
 import { Unmask, CountText } from "@/components/Motion";
 import Image from "next/image";
 import Link from "next/link";
-import { promises, work, advantages } from "@/content/site";
+import { promises, work, whyWebsite } from "@/content/site";
 import Cta from "@/components/Cta";
 import Reveal from "@/components/Reveal";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import SampleSite from "@/components/SampleSite";
 import ScrollHero from "@/components/ScrollHero";
 import Questions from "@/components/Questions";
+import PackageCards from "@/components/PackageCards";
 import Thread from "@/components/Thread";
 import { pageMeta } from "@/lib/meta";
 
@@ -26,34 +27,22 @@ export default function Home() {
       <Thread />
       <ProjectShowcase />
 
-      {/* What customers ask, and how a website answers */}
-      <section className="wrap py-16 sm:py-28">
+      {/* Why a website matters: what customers ask, and how a website answers */}
+      <section className="wrap py-12 sm:py-20">
         <h2 className="display max-w-3xl text-4xl sm:text-6xl">What customers want to know before they visit</h2>
         <p className="body-text mt-4 max-w-2xl">If they can't find the answer online, they may choose somewhere else. Tap a question to see how a website answers it.</p>
         <Questions />
-        <Link href="/about/" className="mt-12 inline-flex items-center gap-4 text-lg font-semibold text-white underline decoration-amber decoration-2 underline-offset-8 hover:text-accent">
-          <Image src="/daniel.webp" alt="" width={800} height={800} className="h-14 w-14 rounded-full object-cover" />
-          Meet Daniel Ooi, who builds your site
-        </Link>
-      </section>
-
-      {/* Why bother with a website at all */}
-      <section className="wrap pb-14 sm:pb-20">
-        <h2 className="display max-w-2xl text-3xl sm:text-4xl">Why your business needs a website</h2>
-        <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-          {advantages.map((a, i) => (
-            <Reveal key={a.title} delay={i * 80}>
-              <li>
-                <h3 className="text-xl font-semibold text-white">{a.title}</h3>
-                <p className="mt-2 body-text"><CountText text={a.body} /></p>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+        <div className="mt-9 grid gap-7 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16">
+          <p className="body-text max-w-2xl"><CountText text={whyWebsite} /></p>
+          <Link href="/about/" className="inline-flex items-center gap-4 text-lg font-semibold text-white underline decoration-amber decoration-2 underline-offset-8 hover:text-accent">
+            <Image src="/daniel.webp" alt="" width={800} height={800} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+            Meet Daniel Ooi, who builds your site
+          </Link>
+        </div>
       </section>
 
       {/* Try a sample site */}
-      <section id="try-it" className="on-tint scroll-mt-20 bg-[#C3C6BF] py-14 sm:py-24">
+      <section id="try-it" className="on-tint scroll-mt-20 bg-[#C3C6BF] py-12 sm:py-16">
         <div className="wrap">
           <h2 className="display max-w-3xl text-4xl sm:text-6xl">See your business as a website</h2>
           <p className="body-text mt-4 max-w-2xl">Type your name, then choose your business, a colour and a look. The sample changes as you go.</p>
@@ -61,6 +50,14 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Prices */}
+      <section id="prices" className="on-dark scroll-mt-20 bg-[#23645C] py-12 sm:py-16">
+        <div className="wrap">
+          <h2 className="display max-w-3xl text-4xl sm:text-6xl">What a website costs</h2>
+          <p className="body-text mt-4 max-w-2xl">You agree a fixed price on the free call, before any work starts. Domain and hosting are separate, and you pay the providers directly.</p>
+          <PackageCards />
+        </div>
+      </section>
 
       {/* Promises — NORVO, condensed */}
       <section className="py-14 sm:py-20">
