@@ -190,8 +190,8 @@ export const work = [
   {
     name: "Ironbark Studio",
     kind: "Reformer Pilates & strength studio, Marrickville",
-    body: "This five-page demo presents a small studio with capped classes, six-week training blocks and a two-week trial. It describes six class types and sends enquiries to the studio through Web3Forms.",
-    tags: ["Boutique fitness", "5 pages", "Enquiry form", "Trial offer"],
+    body: "This six-page demo gives a small studio a big, bold look. Visitors can see the whole week in colour, find the cheapest way to train and ask for a spot in a class.",
+    tags: ["Boutique fitness", "6 pages", "Enquiry form", "Trial offer"],
     href: "https://ironbark-studio-demo.vercel.app",
     desktop: "/work/ironbark-desktop.webp",
     mobile: "/work/ironbark-mobile.webp",
@@ -201,7 +201,7 @@ export const work = [
   {
     name: "Salon Mara",
     kind: "Boutique hair studio, Newtown",
-    body: "This five-page demo suits a one-chair salon and includes a price list, photo gallery and booking enquiry form. The form sends each request to the salon through Web3Forms.",
+    body: "Tap a lock of hair and the whole website changes to that shade. Customers can add up the price of a visit, then send a request with the day and time they want.",
     tags: ["Personal services", "5 pages", "Enquiry form", "Price list"],
     href: "https://salon-mara-demo.vercel.app",
     desktop: "/work/salon-mara-desktop.webp",
